@@ -1,7 +1,7 @@
 # HyVision PCIe Gen3 REV.B (XCKU025) board notes
 
 (Kintex UltraScale **XCKU025-FFVA1156**, board revision **B**, PCIe x4 Gen3,
-64-bit DDR4, two 10G optical cages).
+64-bit DDR4, QSFP28 optical cage).
 The silkscreen reads "HVS HyVISION SYSTEM" and "PCIe Gen3 REV.B".
 
 Vivado part: **`xcku025-ffva1156-1-c`**. All builds in these notes use it.
