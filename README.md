@@ -20,7 +20,7 @@ design running in a Linux PC.
 | On-board LEDs LED3–LED10 (active high) | ✅ |
 | Optical-cage LEDs, 2 green + 2 red (active high) | ✅ |
 | 156.25 MHz transceiver reference clock, MGTREFCLK0_226 (V6/V5) | ✅ measured |
-| Second 100 MHz oscillator, MGTREFCLK1_224 (AD6/AD5) | ✅ measured (in a PC only) |
+| Second 100 MHz oscillator, MGTREFCLK1_224 (AD6/AD5) | ✅ measured |
 | PCIe x4 Gen3, own build (8 GT/s x4) | ✅ |
 | PCIe PERST# (K22) | ✅ |
 | DDR4 (4 × K4A4G165WE): banks and clock pins | ✅ |

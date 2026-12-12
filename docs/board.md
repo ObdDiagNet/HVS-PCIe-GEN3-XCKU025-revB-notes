@@ -88,21 +88,3 @@ the pin is high, each confirmed alone.
 | Cage 1 red | AH8 | 64 |
 | Cage 2 green | AG9 | 64 |
 | Cage 2 red | AH9 | 64 |
-
-## Factory design
-
-The configuration flash holds a PCIe design that loads at power-up:
-
-| Item | Value |
-|---|---|
-| PCI ID | `10ee:1215`, class `070001` |
-| Link | Gen3 (8 GT/s) x4 |
-| BAR0 | 128 MB, reads `0xdec0de1c` (decode error: nothing mapped) |
-| BAR1 | 64 KB, Xilinx XDMA register block (identifiers `0x1fc0xxxx`–`0x1fc6xxxx`) |
-| Engine | XDMA, AXI memory-mapped, 2 H2C + 2 C2H channels |
-
-Programming over JTAG replaces it only until the next power cycle.
-
-On this board the flash has since been rewritten with the DDR4 test design
-(see [jtag.md](jtag.md#adding-xcku025-support-to-openfpgaloader)), so the
-factory design no longer loads at power-up.
