@@ -1,0 +1,60 @@
+-------------------------------------
+| Tool Version : Vivado v.2026.1
+| Date         : Fri Dec 11 21:04:27 2026
+| Host         : Alex-i9
+| Design       : design_1
+| Device       : xcku025-ffva1156-1-C-
+-------------------------------------
+
+For more information on clockInfo.txt clock routing debug file see https://support.xilinx.com/s/article/000035660?language=en_US
+
+***********************
+Running Pre-CRP Checker
+***********************
+Number of global clocks: 4
+	Number of BUFGCE: 1
+	Number of BUFGCE_HDIO: 0
+	Number of BUFG_CTRL: 0
+	Number of BUFGCE_DIV: 0
+	Number of BUFG_GT: 3
+	Number of BUFG_PS: 0
+	Number of BUFG_FABRIC: 0
+	Running suboptimal placement checker for 3 BUFG_GT clocks (and their loads)...
+		No sub-optimality found
+		No sub-optimality found
+		No sub-optimality found
+	Running suboptimal placement checker for 4 clocks (and their loads) which do not have the CLOCK_LOW_FANOUT property but have a fanout less than 2000...
+Pre-CRP Checker took 0 secs
+
+**************************************
+Clock Nets/Source Overview (CRP Input)
+**************************************
+Clock 1: clk100
+	Clock source type: BUFGCE
+	Clock source region: X0Y1
+	initial rect X0Y0:X2Y1
+
+Clock 2: u_ref156/clk
+	Clock source type: BUFG_GT
+	Clock source region: X3Y2
+	initial rect X1Y0:X3Y2
+
+Clock 3: u_ref100b/clk
+	Clock source type: BUFG_GT
+	Clock source region: X3Y0
+	initial rect X1Y0:X3Y0
+
+Clock 4: u_refpcie/clk
+	Clock source type: BUFG_GT
+	Clock source region: X3Y1
+	initial rect X2Y0:X3Y1
+
+
+
+*****************************
+Clocks With User Constraints:
+*****************************
+No clocks with user constraints found
+
+
+

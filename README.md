@@ -1,0 +1,92 @@
+# HyVision PCIe Gen3 REV.B (XCKU025) board notes
+
+(Kintex UltraScale **XCKU025-FFVA1156**, board revision **B**, PCIe x4 Gen3,
+64-bit DDR4, two 10G optical cages).
+The silkscreen reads "HVS HyVISION SYSTEM" and "PCIe Gen3 REV.B".
+
+There is no schematic and no vendor pin file for this card. Every pin in these
+notes was found by measurement on real hardware: JTAG scans of all user I/O,
+frequency meters on the transceiver clock inputs, and the card's own factory
+design running in a Linux PC.
+
+<img src="card-gen3.png" width="420"> <img src="card-PCIe-gen3.png" width="520">
+
+## Verified functionality
+
+| Item | Status |
+|---|---|
+| JTAG detection and SRAM programming (IDCODE `0x13824093`) | ✅ |
+| 100 MHz differential board clock (AH18/AH17) | ✅ |
+| On-board LEDs LED3–LED10 (active high) | ✅ |
+| Optical-cage LEDs, 2 green + 2 red (active high) | ✅ |
+| 156.25 MHz transceiver reference clock, MGTREFCLK0_226 (V6/V5) | ✅ measured |
+| Second 100 MHz oscillator, MGTREFCLK1_224 (AD6/AD5) | ✅ measured (in a PC only) |
+| PCIe x4 Gen3, own build (8 GT/s x4) | ✅ |
+| PCIe PERST# (K22) | ✅ |
+| DDR4 (4 × K4A4G165WE): banks and clock pins | ✅ |
+| DDR4: full bit mapping | 🔧 in progress ([docs/ddr4.md](docs/ddr4.md)) |
+| Optical cages: lanes and control pins | ❓ not yet tested |
+| Headers J4 / J5, DIP switch, jumpers | ❓ not yet mapped |
+| SPI configuration flash | ❓ not yet tested (holds the factory design) |
+
+## Directory layout
+
+| Path | Contents |
+|---|---|
+| [docs/board.md](docs/board.md) | Board overview: parts, FPGA resources, I/O banks, power, LEDs, factory design |
+| [docs/pinout.md](docs/pinout.md) | Pinout: clocks, LEDs, PCIe, DDR4, optical cages, unmapped items |
+| [docs/pcie.md](docs/pcie.md) | PCIe lanes, reference clock, PERST#, IP settings, Linux re-enumeration |
+| [docs/ddr4.md](docs/ddr4.md) | DDR4: what is known, how it was found, current pinout candidates |
+| [docs/jtag.md](docs/jtag.md) | JTAG cable, Vivado and OpenOCD setup, boundary-scan notes |
+| [constraints/](constraints/) | Master XDC for the board (everything commented out) and a PCIe XDC |
+| [examples/](examples/) | Bring-up bitstream: LED running light and blinking cage LEDs from the 100 MHz clock |
+
+## Key points to know first
+
+- **The main clock is the 100 MHz LVDS oscillator on AH18/AH17** (bank 45, an
+  HP bank shared with the DDR4 address/command pins, so its VCCO is 1.2 V).
+  Use `IOSTANDARD LVDS` without internal termination when DDR4 is in the
+  design; Vivado refuses `DIFF_TERM` in a 1.2 V bank.
+- **PCIe needs no lane constraints.** Set the Xilinx PCIe IP to x4: it places
+  the lanes on quad 225 by itself. Only the reference clock (AB6/AB5) and
+  PERST# (K22) need pins ([docs/pcie.md](docs/pcie.md)).
+- **The second 100 MHz oscillator (AD6/AD5) only runs with the card in a
+  PC.** On the bench it reads as noise. The PCIe slot clock (AB6/AB5) is
+  likewise only present in a PC.
+- **The LEDs are in HR bank 64** and light when the pin is high. The bank's
+  VCCO hasn't been measured; `LVCMOS33` works.
+- **LED1 is not connected to a user pin.** It is always on (power or DONE).
+- **Boundary-scan SAMPLE disturbs the factory design.** After a SAMPLE the
+  factory design's PCIe BARs read `0xFFFFFFFF` until the next cold boot
+  ([docs/jtag.md](docs/jtag.md)).
+- **Banks 44, 45 and 46 are HP banks (max 1.8 V)** carrying the DDR4. Don't
+  connect 3.3 V signals to them.
+
+## GPIO and bank voltages (summary)
+
+Bank types come from the Vivado package data for XCKU025-FFVA1156. Bank
+voltages haven't been measured on the board.
+
+| Bank | Type | Voltage | What's on it |
+|---|---|---|---|
+| 44 | HP | 1.2 V (DDR4) | DDR4 data, bytes 0–3 |
+| 45 | HP | 1.2 V (DDR4) | DDR4 address/command and clock, 100 MHz board clock |
+| 46 | HP | 1.2 V (DDR4) | DDR4 data, bytes 4–7 |
+| 64 | HR | unknown (LVCMOS33 works) | LEDs, cage LEDs, probably cage control signals |
+| 65 | HR | unknown | PCIe PERST# (K22) |
+| 66 | HP | unknown | nothing found |
+| 224 | GTH | — | second 100 MHz oscillator (MGTREFCLK1_224) |
+| 225 | GTH | — | PCIe lanes 0–3, PCIe slot clock (MGTREFCLK0_225) |
+| 226 | GTH | — | 156.25 MHz clock (MGTREFCLK0_226), probably the optical cages |
+
+| Use | Pin | Status |
+|---|---|---|
+| Clock, 100 MHz | AH18 / AH17 (LVDS) | Verified |
+| LEDs LED3–LED10 | AK11, AG11, AE11, AJ11, AF10, AJ10, AL8, AK8 (active high) | Verified |
+| Cage LEDs | AJ8, AH8, AG9, AH9 (active high) | Verified |
+| PCIe PERST# | K22 (LVCMOS18) | Verified |
+| PCIe refclk | AB6 / AB5 | Verified |
+
+## License
+
+[BSD-2-Clause](LICENSE)
