@@ -20,7 +20,7 @@ design running in a Linux PC.
 | JTAG detection and SRAM programming (IDCODE `0x13824093`) | ✅ |
 | 100 MHz differential board clock (AH18/AH17) | ✅ |
 | On-board LEDs LED3–LED10 (active high) | ✅ |
-| Optical-cage LEDs LED11 (cage 1) and LED12 (cage 2), green + red each (active high) | ✅ |
+| Optical-cage LEDs LED11 and LED12, green + red each (active high) | ✅ |
 | 156.25 MHz transceiver reference clock, MGTREFCLK0_226 (V6/V5) | ✅ measured |
 | Second 100 MHz oscillator, MGTREFCLK1_224 (AD6/AD5) | ✅ measured |
 | PCIe x4 Gen3, own build (8 GT/s x4) | ✅ |
@@ -28,8 +28,9 @@ design running in a Linux PC.
 | DDR4 (4 × K4A4G165WE): banks and clock pins | ✅ |
 | DDR4: full pinout, DDR4 IP calibrates at DDR4-1600 | ✅ ([docs/ddr4.md](docs/ddr4.md)) |
 | DIP switch SW1 (AH11 / AD11) | ✅ measured ([docs/pinout.md](docs/pinout.md#dip-switch-sw1)) |
-| Optical cages: lanes and control pins | ❓ not yet tested |
+| QSFP28 cage: lanes and control pins | ❓ not yet tested |
 | Headers J4 (2 × 4) and J5 (2 × 10, 2.00 mm pitch): 16 I/O on bank 66, 1.8 V | ✅ measured ([docs/pinout.md](docs/pinout.md#headers-j4-and-j5)) |
+| Header J2 (1 = 3.3 V, 2 = AE13, 3 = GND) | ✅ measured ([docs/pinout.md](docs/pinout.md#header-j2)) |
 | Jumper J3 (AG10, fitted = 0) | ✅ measured ([docs/pinout.md](docs/pinout.md#jumper-j3)) |
 | SPI configuration flash, MX25L12835F (16 MB) | ✅ written and verified with openFPGALoader ([docs/jtag.md](docs/jtag.md)) |
 
@@ -38,7 +39,7 @@ design running in a Linux PC.
 | Path | Contents |
 |---|---|
 | [docs/board.md](docs/board.md) | Board overview: parts, FPGA resources, I/O banks, power, LEDs, factory design |
-| [docs/pinout.md](docs/pinout.md) | Pinout: clocks, LEDs, PCIe, DDR4, optical cages, unmapped items |
+| [docs/pinout.md](docs/pinout.md) | Pinout: clocks, LEDs, PCIe, DDR4, QSFP28 cage, unmapped items |
 | [docs/pcie.md](docs/pcie.md) | PCIe lanes, reference clock, PERST#, IP settings, Linux re-enumeration |
 | [docs/ddr4.md](docs/ddr4.md) | DDR4: pinout, DDR4 IP settings, how the pinout was found |
 | [docs/jtag.md](docs/jtag.md) | JTAG cable, Vivado and OpenOCD setup, boundary-scan notes |
@@ -77,12 +78,12 @@ voltages haven't been measured on the board.
 | 44 | HP | 1.2 V (DDR4) | DDR4 data, bytes 0–3 |
 | 45 | HP | 1.2 V (DDR4) | DDR4 address/command and clock, 100 MHz board clock |
 | 46 | HP | 1.2 V (DDR4) | DDR4 data, bytes 4–7 |
-| 64 | HR | unknown (LVCMOS33 works) | LEDs, cage LEDs, probably cage control signals |
+| 64 | HR | unknown (LVCMOS33 works) | LEDs, cage LEDs, probably QSFP28 control signals |
 | 65 | HR | unknown | PCIe PERST# (K22) |
 | 66 | HP | unknown | nothing found |
 | 224 | GTH | — | second 100 MHz oscillator (MGTREFCLK1_224) |
 | 225 | GTH | — | PCIe lanes 0–3, PCIe slot clock (MGTREFCLK0_225) |
-| 226 | GTH | — | 156.25 MHz clock (MGTREFCLK0_226), probably the optical cages |
+| 226 | GTH | — | 156.25 MHz clock (MGTREFCLK0_226), probably the QSFP28 cage |
 
 | Use | Pin | Status |
 |---|---|---|

@@ -1,7 +1,7 @@
 # HVS PCIe Gen3 REV.B board overview
 
 The board is a PCIe card from HyVISION system, silkscreen "PCIe Gen3 REV.B".
-It carries a Kintex UltraScale FPGA, four DDR4 chips, two 10G optical cages
+It carries a Kintex UltraScale FPGA, four DDR4 chips, one QSFP28 optical cage
 on the bracket and a fan-cooled heatsink.
 
 ## Main components
@@ -11,11 +11,12 @@ on the bracket and a fan-cooled heatsink.
 | FPGA | Xilinx Kintex UltraScale **XCKU025-FFVA1156** | Recognized via JTAG (IDCODE `0x13824093`). Speed grade not read from the marking; the builds in this repository use Vivado part `xcku025-ffva1156-1-c` |
 | DDR4 | Samsung **K4A4G165WE-BCRC** × 4 (4 Gbit, 256M × 16, DDR4-2400) = 64-bit, 2 GB | Chip marking |
 | Clocks | 100 MHz LVDS oscillator (AH18/AH17); 156.25 MHz transceiver clock (MGTREFCLK0_226); second 100 MHz oscillator (MGTREFCLK1_224) | All three measured |
-| Optical | Two 10G optical cages on the bracket | Lanes not tested yet |
+| Optical | One QSFP28 cage on the bracket | Lanes not tested yet. The KU025 GTH can't run 25G lanes, so 4 × 10G (40GbE or 4 × 10GbE breakout) is the realistic use |
 | Host interface | PCIe edge connector, x4 | Verified, Gen3 x4 |
 | Config flash | Macronix **MX25L12835F** (128 Mbit / 16 MB SPI), JEDEC ID `0xc22018` | Chip marking and JEDEC ID. Written with openFPGALoader ([jtag.md](jtag.md)) |
 | Headers | J4 (2 × 4), J5 (2 × 10, 2.00 mm pitch): 1.8 V I/O on bank 66 ([pinout.md](pinout.md#headers-j4-and-j5)); a 5-pin and a 3-pin single-row header | J4 / J5 mapped (J5-14, 15, 17, 18 open); single-row headers not mapped yet |
 | DIP switch | SW1, 2 positions | Mapped: SW1-1 = AH11, SW1-2 = AD11 ([pinout.md](pinout.md#dip-switch-sw1)) |
+| Header J2 | 3.3 V, signal, GND | Mapped: J2-2 = AE13, pull-up on the board ([pinout.md](pinout.md#header-j2)) |
 | Jumper J3 | 2-pin, one pin on GND | Mapped: AG10, fitted = 0 ([pinout.md](pinout.md#jumper-j3)) |
 | Other | 3.5 mm phone jack (3-pin), jumpers at the bracket, fan connector | Not mapped yet |
 | Cooling | Heatsink and fan on the FPGA |
@@ -39,7 +40,7 @@ Expected JTAG IDCODE: `0x13824093` (XCKU025, revision 1). IR length 6.
 |---|---|---|
 | 44, 46 | **HP (max 1.8 V)** | DDR4 data |
 | 45 | **HP (max 1.8 V)** | DDR4 address/command and clock, 100 MHz board clock |
-| 64 | HR (max 3.3 V) | LEDs, cage LEDs, probably cage control |
+| 64 | HR (max 3.3 V) | LEDs, cage LEDs, probably QSFP28 control |
 | 65 | HR | PCIe PERST# |
 | 66 | HP | Nothing found |
 | 224, 225, 226 | GTH | Second 100 MHz clock, PCIe, 156.25 MHz clock |
@@ -70,12 +71,12 @@ when the pin is high. Each one was confirmed by blinking it alone.
 
 LED1, LED2 and LED13 aren't connected to an FPGA user pin. LED2 and LED13 are always on.
 
-**Optical-cage LEDs** (one green/red pair per cage, at the bracket; board labels LED11 = cage 1, LED12 = cage 2). Lit when
+**Optical-cage LEDs** (two green/red pairs, LED11 and LED12, at the bracket next to the QSFP28 cage). Lit when
 the pin is high, each confirmed alone.
 
 | LED | FPGA pin | Bank |
 |---|---|---|
-| LED11 (cage 1) green | AJ8 | 64 |
-| LED11 (cage 1) red | AH8 | 64 |
-| LED12 (cage 2) green | AG9 | 64 |
-| LED12 (cage 2) red | AH9 | 64 |
+| LED11 green | AJ8 | 64 |
+| LED11 red | AH8 | 64 |
+| LED12 green | AG9 | 64 |
+| LED12 red | AH9 | 64 |

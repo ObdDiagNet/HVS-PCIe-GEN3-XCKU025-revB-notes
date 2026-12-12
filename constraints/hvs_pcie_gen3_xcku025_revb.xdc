@@ -27,7 +27,7 @@
 #create_clock -period 10.000 -name clk_100mhz [get_ports clk_100mhz_p]
 
 ## 156.25 MHz transceiver reference clock, MGTREFCLK0_226. Very probably
-## for the optical cages. GT pins take no IOSTANDARD.               [measured]
+## for the QSFP28 cage. GT pins take no IOSTANDARD.               [measured]
 #set_property PACKAGE_PIN V6 [get_ports gt_refclk_156_p]
 #set_property PACKAGE_PIN V5 [get_ports gt_refclk_156_n]
 #create_clock -period 6.400 -name gt_refclk_156 [get_ports gt_refclk_156_p]
@@ -60,6 +60,12 @@
 #set_property -dict {PACKAGE_PIN AH11 IOSTANDARD LVCMOS33} [get_ports {sw1[0]}] ;# SW1-1
 #set_property -dict {PACKAGE_PIN AD11 IOSTANDARD LVCMOS33} [get_ports {sw1[1]}] ;# SW1-2
 #set_false_path -from [get_ports {sw1[*]}]
+
+## ---------------------------------------------------------------------------
+## Header J2, bank 64                                               [measured]
+## ---------------------------------------------------------------------------
+## J2-1 = 3.3 V, J2-2 = signal (pull-up on the board, reads 1 when open), J2-3 = GND.
+#set_property -dict {PACKAGE_PIN AE13 IOSTANDARD LVCMOS33} [get_ports {j2}] ;# J2-2
 
 ## ---------------------------------------------------------------------------
 ## Jumper J3, bank 64                                               [measured]
@@ -102,26 +108,26 @@
 #set_property -dict {PACKAGE_PIN F8  IOSTANDARD LVCMOS18} [get_ports {j5[12]}] ;# J5-12
 
 ## ---------------------------------------------------------------------------
-## Optical-cage LEDs LED11 (cage 1) / LED12 (cage 2), bank 64, active high                          [verified]
+## Optical-cage LEDs LED11 / LED12 (next to the QSFP28 cage), bank 64, active high  [verified]
 ## ---------------------------------------------------------------------------
-#set_property -dict {PACKAGE_PIN AJ8 IOSTANDARD LVCMOS33} [get_ports {cage_led[0]}] ;# LED11 cage 1 green
-#set_property -dict {PACKAGE_PIN AH8 IOSTANDARD LVCMOS33} [get_ports {cage_led[1]}] ;# LED11 cage 1 red
-#set_property -dict {PACKAGE_PIN AG9 IOSTANDARD LVCMOS33} [get_ports {cage_led[2]}] ;# LED12 cage 2 green
-#set_property -dict {PACKAGE_PIN AH9 IOSTANDARD LVCMOS33} [get_ports {cage_led[3]}] ;# LED12 cage 2 red
+#set_property -dict {PACKAGE_PIN AJ8 IOSTANDARD LVCMOS33} [get_ports {cage_led[0]}] ;# LED11 green
+#set_property -dict {PACKAGE_PIN AH8 IOSTANDARD LVCMOS33} [get_ports {cage_led[1]}] ;# LED11 red
+#set_property -dict {PACKAGE_PIN AG9 IOSTANDARD LVCMOS33} [get_ports {cage_led[2]}] ;# LED12 green
+#set_property -dict {PACKAGE_PIN AH9 IOSTANDARD LVCMOS33} [get_ports {cage_led[3]}] ;# LED12 red
 #set_false_path -to [get_ports {cage_led[*]}]
 
 ## ---------------------------------------------------------------------------
-## Optical cages, GTH quad 226                                      [probable]
+## QSFP28 cage, GTH quad 226                                       [probable]
 ## ---------------------------------------------------------------------------
-## The 156.25 MHz clock is on quad 226, so the cage lanes very probably are
-## too. Which channel goes to which cage isn't known yet.
+## The 156.25 MHz clock is on quad 226, so the four QSFP28 lanes very probably
+## are too. Which channel is which QSFP lane isn't known yet.
 ##   channel        RX P/N    TX P/N
 ##   MGTH*0_226     Y2/Y1     AA4/AA3
 ##   MGTH*1_226     V2/V1     W4/W3
 ##   MGTH*2_226     T2/T1     U4/U3
 ##   MGTH*3_226     P2/P1     R4/R3
-## Bank 64 pins with a pull resistor on the board, probably cage control
-## (TX_DISABLE, LOS, MOD_ABS, RS0/RS1, I2C), functions unknown:
+## Bank 64 pins with a pull resistor on the board, probably QSFP28 control
+## (ModSelL, ResetL, LPMode, ModPrsL, IntL, I2C), functions unknown:
 ##   pulled low:  AK12   (AD11 / AH11 are DIP switch SW1, see above)
 ##   pulled high: AD10 AE10 AE13 AE8 AF8 AF9 AH12 AH13   (AG10 is jumper J3)
 ## AG12 toggles by itself (a live signal).

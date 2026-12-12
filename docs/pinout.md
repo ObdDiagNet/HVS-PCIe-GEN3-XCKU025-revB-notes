@@ -46,14 +46,14 @@ No schematic was available. How each item was found:
 | LED9 | AL8 | `IO_L24N_T3U_N11_64` |
 | LED10 | AK8 | `IO_L24P_T3U_N10_64` |
 
-**Optical-cage LEDs**, bank 64, lit when the pin is high.
+**Optical-cage LEDs** LED11 and LED12 (next to the QSFP28 cage), bank 64, lit when the pin is high.
 
 | LED | FPGA pin | Pin function |
 |---|---|---|
-| LED11 (cage 1) green | AJ8 | `IO_L23N_T3U_N9_64` |
-| LED11 (cage 1) red | AH8 | `IO_L18N_T2U_N11_AD2N_64` |
-| LED12 (cage 2) green | AG9 | `IO_L14N_T2L_N3_GC_64` |
-| LED12 (cage 2) red | AH9 | `IO_L18P_T2U_N10_AD2P_64` |
+| LED11 green | AJ8 | `IO_L23N_T3U_N9_64` |
+| LED11 red | AH8 | `IO_L18N_T2U_N11_AD2N_64` |
+| LED12 green | AG9 | `IO_L14N_T2L_N3_GC_64` |
+| LED12 red | AH9 | `IO_L18P_T2U_N10_AD2P_64` |
 
 See [board.md](board.md#leds) for LED1, LED2 and LED13 (not connected to the FPGA).
 
@@ -67,6 +67,19 @@ internal pull-up), reading all pins before and after flipping each switch.
 |---|---|---|---|---|
 | SW1-1 | AH11 | `IO_L12N_T1U_N11_GC_64` | 0 | 1 |
 | SW1-2 | AD11 | `IO_L10P_T1U_N6_QBC_AD4P_64` | 0 | 1 |
+
+## Header J2
+
+One signal on bank 64 (LVCMOS33) between 3.3 V and GND. The signal pin has a
+pull-up on the board, so it reads 1 when nothing is connected. Found with the
+pull-up scan by holding each pin to GND through 1 kΩ (`hdr_pin`); the supply
+and GND pins were checked with a multimeter.
+
+| J2 pin | Function | FPGA pin | Pin function |
+|---|---|---|---|
+| 1 | 3.3 V | — | — |
+| 2 | Signal, pull-up on the board | AE13 | `IO_L7P_T1L_N0_QBC_AD13P_64` |
+| 3 | GND | — | — |
 
 ## Jumper J3
 
@@ -165,12 +178,12 @@ DDR4 IP calibrates at DDR4-1600. Pin tables and IP settings: [ddr4.md](ddr4.md).
 | Data bytes 0–3 | 44 | Verified |
 | Data bytes 4–7 | 46 | Verified |
 
-## Optical cages
+## QSFP28 cage
 
 Not tested yet. What is known:
 
-- The 156.25 MHz reference clock is on `MGTREFCLK0_226` (V6/V5), so the cage
-  lanes are very probably on quad 226. PCIe uses quad 225.
+- The 156.25 MHz reference clock is on `MGTREFCLK0_226` (V6/V5), so the four
+  QSFP28 lanes are very probably on quad 226. PCIe uses quad 225.
 
   | Channel | RX P / N | TX P / N |
   |---|---|---|
@@ -180,12 +193,12 @@ Not tested yet. What is known:
   | `MGTH*3_226` | P2 / P1 | R4 / R3 |
 
 - Bank 64 has 9 more pins with a pull resistor on the board, very probably the
-  cage control signals (TX_DISABLE, LOS, MOD_ABS, RS0/RS1, I2C):
+  QSFP28 control signals (ModSelL, ResetL, LPMode, ModPrsL, IntL, I2C SCL/SDA):
 
   | Reads | Pins |
   |---|---|
   | Low (pull-down) | AK12 (AD11 and AH11 are [SW1](#dip-switch-sw1)) |
-  | High (pull-up) | AD10, AE10, AE13, AE8, AF8, AF9, AH12, AH13 (AG10 is [J3](#jumper-j3)) |
+  | High (pull-up) | AD10, AE10, AE8, AF8, AF9, AH12, AH13 (AG10 is [J3](#jumper-j3), AE13 is [J2-2](#header-j2)) |
 
 - AG12 (bank 64) toggles by itself: a live input signal of unknown origin.
 
@@ -193,6 +206,5 @@ Not tested yet. What is known:
 
 | Item | Notes |
 |---|---|
-| J2 connector | |
-| J7 connector| |
+| J7 connector | 5 pins. J7-5 = GND. Pins 1–4 are not pulled-up FPGA inputs (no change in the pull-up scan when held to GND through 1 kΩ, AG12 included); voltages and pull-down scan still to do |
 | 3.5mm phone 3-pin connector | |

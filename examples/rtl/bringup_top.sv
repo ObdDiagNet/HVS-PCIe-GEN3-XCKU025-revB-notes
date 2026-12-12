@@ -11,13 +11,13 @@
  *
  *   LED3..LED10      a running light from the 100 MHz oscillator
  *                    (AH18/AH17), one step every 125 ms.
- *   cage 1 green     blinks at 1 Hz from the 100 MHz oscillator.
- *   cage 1 red       blinks at 1 Hz from the 156.25 MHz transceiver
+ *   LED11 green      blinks at 1 Hz from the 100 MHz oscillator.
+ *   LED11 red        blinks at 1 Hz from the 156.25 MHz transceiver
  *                    reference clock (V6/V5).  Dark or steady: that clock
  *                    isn't running.
- *   cage 2 green     blinks at 1 Hz from the second 100 MHz oscillator
+ *   LED12 green      blinks at 1 Hz from the second 100 MHz oscillator
  *                    (AD6/AD5).  It only runs with the card in a PC.
- *   cage 2 red       blinks at 1 Hz from the PCIe slot clock (AB6/AB5),
+ *   LED12 red        blinks at 1 Hz from the PCIe slot clock (AB6/AB5),
  *                    only present in a PC.
  *
  * All LEDs are active high.  Each blinker runs in its own clock domain and
@@ -34,7 +34,7 @@ module bringup_top (
     input  wire logic       pcie_refclk_n,     // AB5
 
     output logic      [7:0] led,               // LED3..LED10
-    output logic      [3:0] cage_led           // cage 1 green/red, cage 2 green/red
+    output logic      [3:0] cage_led           // LED11 green/red, LED12 green/red
 );
 
     // -----------------------------------------------------------------
