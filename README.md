@@ -27,7 +27,7 @@ design running in a Linux PC.
 | DDR4: full pinout, DDR4 IP calibrates at DDR4-1600 | ✅ ([docs/ddr4.md](docs/ddr4.md)) |
 | DIP switch SW1 (AH11 / AD11) | ✅ measured ([docs/pinout.md](docs/pinout.md#dip-switch-sw1)) |
 | Optical cages: lanes and control pins | ❓ not yet tested |
-| Headers J5 (2 × 10) and J4 (2 × 4): 16 I/O on bank 66, 1.8 V | ✅ measured ([docs/pinout.md](docs/pinout.md#headers-j5-and-j4)) |
+| Headers J5 (2 × 10, 2.00 mm pitch) and J4 (2 × 4): 16 I/O on bank 66, 1.8 V | ✅ measured ([docs/pinout.md](docs/pinout.md#headers-j5-and-j4)) |
 | Jumpers | ❓ not yet mapped |
 | SPI configuration flash, MX25L12835F (16 MB) | ✅ written and verified with openFPGALoader ([docs/jtag.md](docs/jtag.md)) |
 

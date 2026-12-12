@@ -14,7 +14,7 @@ on the bracket and a fan-cooled heatsink.
 | Optical | Two 10G optical cages on the bracket | Lanes not tested yet |
 | Host interface | PCIe edge connector, x4 | Verified, Gen3 x4 |
 | Config flash | Macronix **MX25L12835F** (128 Mbit / 16 MB SPI), JEDEC ID `0xc22018` | Chip marking and JEDEC ID. Written with openFPGALoader ([jtag.md](jtag.md)) |
-| Headers | J5 (2 × 10), J4 (2 × 4): 1.8 V I/O on bank 66 ([pinout.md](pinout.md#headers-j5-and-j4)); a 5-pin and a 3-pin single-row header | J5 / J4 mapped (J5-14, 15, 17, 18 open); single-row headers not mapped yet |
+| Headers | J5 (2 × 10, 2.00 mm pitch), J4 (2 × 4): 1.8 V I/O on bank 66 ([pinout.md](pinout.md#headers-j5-and-j4)); a 5-pin and a 3-pin single-row header | J5 / J4 mapped (J5-14, 15, 17, 18 open); single-row headers not mapped yet |
 | DIP switch | SW1, 2 positions | Mapped: SW1-1 = AH11, SW1-2 = AD11 ([pinout.md](pinout.md#dip-switch-sw1)) |
 | Other | Two jumpers at the bracket, fan connector | Not mapped yet |
 | Cooling | Heatsink and fan on the FPGA |

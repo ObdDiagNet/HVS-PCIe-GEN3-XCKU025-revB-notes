@@ -82,7 +82,10 @@ pull-up, and each header pin touched to GND through 1 kΩ in turn; the pin
 that went low is the one connected. Supply and GND pins were measured with a
 multimeter. Pin 1 is the square pad.
 
-### J5 (2 × 10)
+### J5 (2 × 10, 2.00 mm pitch)
+
+The pitch is 2.00 mm, not the common 2.54 mm: standard 0.1" jumper wires
+and IDC cables don't fit. Use 2.00 mm housings or cables.
 
 <img src="images/header-j5.svg" alt="J5 pinout" width="560">
 
