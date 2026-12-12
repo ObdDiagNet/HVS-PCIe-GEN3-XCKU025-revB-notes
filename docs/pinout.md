@@ -68,9 +68,6 @@ internal pull-up), reading all pins before and after flipping each switch.
 | SW1-1 | AH11 | `IO_L12N_T1U_N11_GC_64` | 0 | 1 |
 | SW1-2 | AD11 | `IO_L10P_T1U_N6_QBC_AD4P_64` | 0 | 1 |
 
-Only use these pins as inputs. Early DDR4 test builds drove them high as a
-guess at the DDR4 reset; that is not needed (RESET_n is AD18).
-
 ## Jumper J3
 
 2-pin jumper, one pin on GND. The other pin goes to **AG10** (bank 64,
