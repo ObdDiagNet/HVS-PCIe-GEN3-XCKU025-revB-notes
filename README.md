@@ -9,7 +9,7 @@ notes was found by measurement on real hardware: JTAG scans of all user I/O,
 frequency meters on the transceiver clock inputs, and the card's own factory
 design running in a Linux PC.
 
-<img src="docs/images/card-PCIe-gen3.png">
+<img src="docs/images/card-PCIe-gen3.png width="512">
 
 ## Verified functionality
 
