@@ -79,25 +79,3 @@ report_property $m
 
 In the test design `init_calib_complete` drives LED3 and
 `data_compare_error` drives LED4.
-
-## How the pinout was found
-
-1. A pull-up/pull-down input scan found the 25 VTT-terminated pins of bank 45
-   and the toggling clock pair AL18/AL17.
-2. Several DDR4 IP builds with guessed pinouts (Vivado's default pattern plus
-   guesses) all stopped at calibration stage 1: the memory never answered.
-3. A small test design drove the 25 pins directly from JTAG at a 12.5 MHz
-   memory clock (DLL off) and watched the DQ pins:
-   - **Write leveling:** a search over pin combinations found the one MR1
-     command that puts all four chips into write leveling (CKE, ACT_n, BA0,
-     A7 and RESET_n high). This split the pins into groups.
-   - **Termination:** turning on RTT_PARK / RTT_NOM through each candidate
-     pin found ODT and some MR1/MR5 bits.
-   - **MPR reads and writes:** reading the mode registers' test pattern
-     (MPR), writing known values into it and reading them back placed the
-     read/write command pins (RAS, CAS, WE, CS_n), the bank pins and A0–A7.
-     Parallel MPR read format (MR3 A11) and the MR read-back page (MPR page
-     2) placed A11, A9 and A10.
-   - **Idle-pattern tests:** dropping one pin at a time from the idle
-     (deselect) pattern identified CKE, CS_n and RESET_n.
-4. The DDR4 IP built with the measured pinout calibrates.

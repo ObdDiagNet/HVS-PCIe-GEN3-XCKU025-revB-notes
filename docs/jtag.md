@@ -15,9 +15,6 @@ Molex 1.25 mm 51021-0600
 | 5 | GND |
 | 6 | VREF |
 
-- VREF is a voltage the programmer uses as the reference for signal levels. Do not drive voltage into it from outside.
-- **Do not connect a 3.3 V programmer directly.** You need level shifting.
-
 ## Programmers
 
 | Programmer | 1.8V | Notes |

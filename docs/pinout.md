@@ -18,9 +18,9 @@ No schematic was available. How each item was found:
 | Signal | FPGA pin | Bank | IOSTANDARD | Status |
 |---|---|---|---|---|
 | clk100 P / N | AH18 / AH17 (`IO_L13P/N_T2L_N0/N1_GC_QBC_45`) | 45 (HP, 1.2 V) | LVDS | Verified, 100 MHz |
-| 156.25 MHz P / N | V6 / V5 (`MGTREFCLK0P/N_226`) | 226 | — | Measured 156.2502 MHz |
-| PCIe refclk P / N | AB6 / AB5 (`MGTREFCLK0P/N_225`) | 225 | — | 100 MHz from the slot, spread spectrum (measured 99.767 MHz average) |
-| 2nd 100 MHz P / N | AD6 / AD5 (`MGTREFCLK1P/N_224`) | 224 | — | Measured 100.331 MHz in a PC; noise on the bench |
+| 156.25 MHz P / N | V6 / V5 (`MGTREFCLK0P/N_226`) | 226 | — | Measured 156 MHz |
+| PCIe refclk P / N | AB6 / AB5 (`MGTREFCLK0P/N_225`) | 225 | — | 100 MHz from the slot, spread spectrum |
+| 2nd 100 MHz P / N | AD6 / AD5 (`MGTREFCLK1P/N_224`) | 224 | — | Measured 100 MHz in a PC; noise on the bench |
 
 - No clock was seen on the other three reference clock inputs: AF6/AF5
   (`MGTREFCLK0_224`), Y6/Y5 (`MGTREFCLK1_225`), T6/T5 (`MGTREFCLK1_226`).

@@ -60,6 +60,3 @@ top level with the port names of the Xilinx PCIe example design
   echo 1 | sudo tee /sys/bus/pci/rescan
   lspci -d 10ee: -vv | grep -E "^0|LnkSta:"
   ```
-
-- To get back to the factory design, power the PC off completely (a warm
-  reboot keeps the JTAG-loaded design).
