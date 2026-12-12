@@ -32,8 +32,6 @@ on the bracket and a fan-cooled heatsink.
 | GTH transceivers | 12 (quads 224, 225, 226), up to 16.3 Gb/s depending on speed grade |
 | Other | SYSMON, PCIe Gen3 hard block (1) |
 
-Expected JTAG IDCODE: `0x13824093` (XCKU025, revision 1). IR length 6.
-
 ## I/O banks
 
 | Bank | Type | Use |
