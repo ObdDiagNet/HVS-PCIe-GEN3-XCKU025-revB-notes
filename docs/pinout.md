@@ -84,7 +84,7 @@ pin to GND through 1 kΩ with the passive pin scan loaded.
 A user option input: what it selects is up to the design. Use it as an input
 only (the jumper shorts the pin to GND).
 
-## Headers J5 and J4
+## Headers J4 and J5
 
 All signal pins go to bank 66, which runs at **1.8 V** (J5-13 carries 1.8 V,
 very probably the bank's VCCO). Use `LVCMOS18` for single-ended signals, or
@@ -94,6 +94,23 @@ Found with the passive pin scan: every user pin an input with the internal
 pull-up, and each header pin touched to GND through 1 kΩ in turn; the pin
 that went low is the one connected. Supply and GND pins were measured with a
 multimeter. Pin 1 is the square pad.
+
+### J4 (2 × 4)
+
+<img src="images/header-j4.svg" alt="J4 pinout" width="560">
+
+| J4 pin | FPGA pin | Pin function | J4 pin | |
+|---|---|---|---|---|
+| 1 | J13 | `IO_L18P_T2U_N10_AD2P_66` | 2 | GND |
+| 3 | H13 | `IO_L18N_T2U_N11_AD2N_66` | 4 | GND |
+| 5 | L12 | `IO_L17P_T2U_N8_AD10P_66` | 6 | GND |
+| 7 | K12 | `IO_L17N_T2U_N9_AD10N_66` | 8 | GND |
+
+- Two differential pairs: J13 / H13 (J4-1 / 3) and L12 / K12 (J4-5 / 7), each
+  signal next to a GND pin. The layout suits two LVDS links (e.g. clock or
+  trigger in/out), or four single-ended 1.8 V signals.
+- None of them is a global-clock (`GC`) pin: a clock brought in here works,
+  but reaches the clock network through regular routing.
 
 ### J5 (2 × 10, 2.00 mm pitch)
 
@@ -124,23 +141,6 @@ and IDC cables don't fit. Use 2.00 mm housings or cables.
   can take a strobe/clock for that byte group.
 - J5-14, 15, 17 and 18 don't reach an FPGA user pin and aren't GND or a
   supply as far as measured so far. Not identified.
-
-### J4 (2 × 4)
-
-<img src="images/header-j4.svg" alt="J4 pinout" width="560">
-
-| J4 pin | FPGA pin | Pin function | J4 pin | |
-|---|---|---|---|---|
-| 1 | J13 | `IO_L18P_T2U_N10_AD2P_66` | 2 | GND |
-| 3 | H13 | `IO_L18N_T2U_N11_AD2N_66` | 4 | GND |
-| 5 | L12 | `IO_L17P_T2U_N8_AD10P_66` | 6 | GND |
-| 7 | K12 | `IO_L17N_T2U_N9_AD10N_66` | 8 | GND |
-
-- Two differential pairs: J13 / H13 (J4-1 / 3) and L12 / K12 (J4-5 / 7), each
-  signal next to a GND pin. The layout suits two LVDS links (e.g. clock or
-  trigger in/out), or four single-ended 1.8 V signals.
-- None of them is a global-clock (`GC`) pin: a clock brought in here works,
-  but reaches the clock network through regular routing.
 
 ## PCIe
 
