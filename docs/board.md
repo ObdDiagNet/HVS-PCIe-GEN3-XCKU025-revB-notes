@@ -63,7 +63,7 @@ See [jtag.md](jtag.md). A Digilent-compatible FT232H cable works with Vivado.
 
 ## LEDs
 
-**On-board LEDs** LED1–LED10. LED3–LED10 are user LEDs in bank 64, lit
+**On-board LEDs** LED1–LED10 and LED13. LED3–LED10 are user LEDs in bank 64, lit
 when the pin is high. Each one was confirmed by blinking it alone.
 
 | LED | FPGA pin | Bank |
@@ -77,8 +77,8 @@ when the pin is high. Each one was confirmed by blinking it alone.
 | LED9 | AL8 | 64 |
 | LED10 | AK8 | 64 |
 
-LED1 is always on and isn't connected to a user pin (power or DONE). LED2 hasn't
-been identified.
+LED1, LED2 and LED13 aren't connected to an FPGA user pin. LED1 is always on
+(power or DONE).
 
 **Optical-cage LEDs** (one green/red pair per cage, at the bracket). Lit when
 the pin is high, each confirmed alone.

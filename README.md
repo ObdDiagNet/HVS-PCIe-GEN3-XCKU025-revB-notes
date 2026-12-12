@@ -5,7 +5,6 @@
 The silkscreen reads "HVS HyVISION SYSTEM" and "PCIe Gen3 REV.B".
 
 Vivado part: **`xcku025-ffva1156-1-c`**. All builds in these notes use it.
-Nobody has checked the speed grade and temperature range against the chip marking.
 
 There is no schematic and no vendor pin file for this card. Every pin in these
 notes was found by measurement on real hardware: JTAG scans of all user I/O,
@@ -61,7 +60,8 @@ design running in a Linux PC.
   likewise only present in a PC.
 - **The LEDs are in HR bank 64** and light when the pin is high. The bank's
   VCCO hasn't been measured; `LVCMOS33` works.
-- **LED1 is not connected to a user pin.** It is always on (power or DONE).
+- **LED1, LED2 and LED13 are not connected to an FPGA user pin.** LED1 is
+  always on (power or DONE).
 - **Boundary-scan SAMPLE disturbs the factory design.** After a SAMPLE the
   factory design's PCIe BARs read `0xFFFFFFFF` until the next cold boot
   ([docs/jtag.md](docs/jtag.md)).

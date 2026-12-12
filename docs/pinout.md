@@ -55,7 +55,7 @@ No schematic was available. How each item was found:
 | Cage 2 green | AG9 | `IO_L14N_T2L_N3_GC_64` |
 | Cage 2 red | AH9 | `IO_L18P_T2U_N10_AD2P_64` |
 
-See [board.md](board.md#leds) for LED1 and LED2.
+See [board.md](board.md#leds) for LED1, LED2 and LED13 (not connected to the FPGA).
 
 ## DIP switch SW1
 
