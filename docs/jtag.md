@@ -44,7 +44,7 @@ Check detection:
 openFPGALoader -c ft232 --detect
 ```
 
-If everything is connected correctly, it reports idcode `0x3647093`, manufacturer xilinx, family kintex7, model xc7k70t, irlength 6.
+If everything is connected correctly, it reports idcode `0x13824093`, manufacturer xilinx, family Kintex UltraScale, model XCKU025, irlength 6.
 
 Program SRAM:
 
@@ -54,4 +54,4 @@ openFPGALoader -c ft232 -m design.bit
 
 Program flash, Macronix MX25L12835F is a 128-Mbit (16 MB) flash chip
 ```sh
-openFPGALoader -c ft232 --fpga-part xcku025-ffva1156 -f --verify design.bit
+openFPGALoader -c ft232 --fpga-part xcku025ffva1156 -f --verify design.bit
