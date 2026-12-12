@@ -35,7 +35,8 @@ address/command pin was identified on the board; the pins are in
 | A13 | AG16 | | |
 
 - **RESET_n is AD18, inside the address/command bank.** It isn't one of the
-  bank 64 pins that are pulled low on the board (AD11, AH11, AK12).
+  bank 64 pins that are pulled low on the board (AK12, and AD11 / AH11,
+  which turned out to be DIP switch SW1).
 - There is no PAR (CA parity) pin, and ALERT_n isn't on a user pin.
 - Only BG0 is used (x16 parts have one bank group bit).
 - The board doesn't follow Vivado's default DDR4 pin pattern: about a third of

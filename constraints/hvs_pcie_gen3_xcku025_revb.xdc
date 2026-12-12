@@ -54,6 +54,14 @@
 #set_false_path -to [get_ports {led[*]}]
 
 ## ---------------------------------------------------------------------------
+## DIP switch SW1, bank 64                                          [measured]
+## ---------------------------------------------------------------------------
+## OFF reads 0 (pull-down on the board), ON reads 1. Inputs only.
+#set_property -dict {PACKAGE_PIN AH11 IOSTANDARD LVCMOS33} [get_ports {sw1[0]}] ;# SW1-1
+#set_property -dict {PACKAGE_PIN AD11 IOSTANDARD LVCMOS33} [get_ports {sw1[1]}] ;# SW1-2
+#set_false_path -from [get_ports {sw1[*]}]
+
+## ---------------------------------------------------------------------------
 ## Optical-cage LEDs, bank 64, active high                          [verified]
 ## ---------------------------------------------------------------------------
 #set_property -dict {PACKAGE_PIN AJ8 IOSTANDARD LVCMOS33} [get_ports {cage_led[0]}] ;# cage 1 green
@@ -74,7 +82,7 @@
 ##   MGTH*3_226     P2/P1     R4/R3
 ## Bank 64 pins with a pull resistor on the board, probably cage control
 ## (TX_DISABLE, LOS, MOD_ABS, RS0/RS1, I2C), functions unknown:
-##   pulled low:  AD11 AH11 AK12
+##   pulled low:  AK12   (AD11 / AH11 are DIP switch SW1, see above)
 ##   pulled high: AD10 AE10 AE13 AE8 AF8 AF9 AG10 AH12 AH13
 ## AG12 toggles by itself (a live signal).
 

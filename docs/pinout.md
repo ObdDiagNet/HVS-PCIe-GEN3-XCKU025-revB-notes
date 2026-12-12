@@ -57,6 +57,20 @@ No schematic was available. How each item was found:
 
 See [board.md](board.md#leds) for LED1 and LED2.
 
+## DIP switch SW1
+
+Bank 64, LVCMOS33. Each pin has a pull-down on the board: OFF reads 0, ON
+reads 1. Measured with the passive pin scan (every user pin an input with the
+internal pull-up), reading all pins before and after flipping each switch.
+
+| Switch | FPGA pin | Pin function | OFF | ON |
+|---|---|---|---|---|
+| SW1-1 | AH11 | `IO_L12N_T1U_N11_GC_64` | 0 | 1 |
+| SW1-2 | AD11 | `IO_L10P_T1U_N6_QBC_AD4P_64` | 0 | 1 |
+
+Only use these pins as inputs. Early DDR4 test builds drove them high as a
+guess at the DDR4 reset; that is not needed (RESET_n is AD18).
+
 ## PCIe
 
 The built-in PCIe block (`PCIE_3_1_X0Y0`) with lanes on GTH quad 225. Full table, IP
@@ -97,12 +111,12 @@ Not tested yet. What is known:
   | `MGTH*2_226` | T2 / T1 | U4 / U3 |
   | `MGTH*3_226` | P2 / P1 | R4 / R3 |
 
-- Bank 64 has 12 more pins with a pull resistor on the board, very probably the
+- Bank 64 has 10 more pins with a pull resistor on the board, very probably the
   cage control signals (TX_DISABLE, LOS, MOD_ABS, RS0/RS1, I2C):
 
   | Reads | Pins |
   |---|---|
-  | Low (pull-down) | AD11, AH11, AK12 |
+  | Low (pull-down) | AK12 (AD11 and AH11 are [SW1](#dip-switch-sw1)) |
   | High (pull-up) | AD10, AE10, AE13, AE8, AF8, AF9, AG10, AH12, AH13 |
 
 - AG12 (bank 64) toggles by itself: a live input signal of unknown origin.
@@ -114,6 +128,5 @@ Not tested yet. What is known:
 | Header J5 (2 × 10) | |
 | Header J4 (2 × 4) | |
 | 5-pin and 3-pin single-row headers | |
-| DIP switch (2 positions) | Doesn't affect the DDR4. The factory design was tested with both switches ON |
 | Two jumpers at the bracket | |
 | Configuration flash | Macronix MX25L12835F (16 MB). Not yet read or written |

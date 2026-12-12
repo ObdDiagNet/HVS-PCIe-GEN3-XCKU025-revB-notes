@@ -25,8 +25,9 @@ design running in a Linux PC.
 | PCIe PERST# (K22) | ✅ |
 | DDR4 (4 × K4A4G165WE): banks and clock pins | ✅ |
 | DDR4: full pinout, DDR4 IP calibrates at DDR4-1600 | ✅ ([docs/ddr4.md](docs/ddr4.md)) |
+| DIP switch SW1 (AH11 / AD11) | ✅ measured ([docs/pinout.md](docs/pinout.md#dip-switch-sw1)) |
 | Optical cages: lanes and control pins | ❓ not yet tested |
-| Headers J4 / J5, DIP switch, jumpers | ❓ not yet mapped |
+| Headers J4 / J5, jumpers | ❓ not yet mapped |
 | SPI configuration flash, MX25L12835F (16 MB) | ❓ identified, not yet read or written (holds the factory design) |
 
 ## Directory layout
