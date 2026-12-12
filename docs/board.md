@@ -67,7 +67,7 @@ when the pin is high. Each one was confirmed by blinking it alone.
 | LED9 | AL8 | 64 |
 | LED10 | AK8 | 64 |
 
-LED1, LED2 and LED13 aren't connected to an FPGA user pin. LED2 and LED13 are always on.
+LED1, LED2 and LED13 aren't connected to an FPGA user pins. LED2 and LED13 are always on.
 
 **Optical-cage LEDs** (two green/red pairs, LED11 and LED12, at the bracket next to the QSFP28 cage). Lit when
 the pin is high, each confirmed alone.
