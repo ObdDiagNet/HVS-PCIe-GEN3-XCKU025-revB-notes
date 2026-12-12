@@ -154,7 +154,3 @@ f. Copy it to openFPGALoader's data folder (`/usr/local/share/openFPGALoader/`
 
 Then `--dump-flash` and `-f` work with `--fpga-part xcku025-ffva1156` (part
 name with a hyphen, as in the bridge file name).
-
-**Status:** step 1 is in use (detection and SRAM programming work). Step 2
-hasn't been tested on this board yet: dump and check a flash backup before
-the first write.
