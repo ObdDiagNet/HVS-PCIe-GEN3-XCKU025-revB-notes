@@ -62,6 +62,37 @@
 #set_false_path -from [get_ports {sw1[*]}]
 
 ## ---------------------------------------------------------------------------
+## Header J5 (2 x 10), bank 66, 1.8 V                               [measured]
+## ---------------------------------------------------------------------------
+## J5-13 = 1.8 V, J5-16 = 3.3 V, J5-19/20 = GND, J5-14/15/17/18 unknown.
+## Differential pairs (P/N): B9/A9, B10/A10, D9/C9, E10/D10, F8/E8.
+#set_property -dict {PACKAGE_PIN C8  IOSTANDARD LVCMOS18} [get_ports {j5[1]}]  ;# J5-1
+#set_property -dict {PACKAGE_PIN A8  IOSTANDARD LVCMOS18} [get_ports {j5[2]}]  ;# J5-2
+#set_property -dict {PACKAGE_PIN B9  IOSTANDARD LVCMOS18} [get_ports {j5[3]}]  ;# J5-3
+#set_property -dict {PACKAGE_PIN C9  IOSTANDARD LVCMOS18} [get_ports {j5[4]}]  ;# J5-4
+#set_property -dict {PACKAGE_PIN A9  IOSTANDARD LVCMOS18} [get_ports {j5[5]}]  ;# J5-5
+#set_property -dict {PACKAGE_PIN B10 IOSTANDARD LVCMOS18} [get_ports {j5[6]}]  ;# J5-6
+#set_property -dict {PACKAGE_PIN A10 IOSTANDARD LVCMOS18} [get_ports {j5[7]}]  ;# J5-7
+#set_property -dict {PACKAGE_PIN D9  IOSTANDARD LVCMOS18} [get_ports {j5[8]}]  ;# J5-8
+#set_property -dict {PACKAGE_PIN D10 IOSTANDARD LVCMOS18} [get_ports {j5[9]}]  ;# J5-9
+#set_property -dict {PACKAGE_PIN E10 IOSTANDARD LVCMOS18} [get_ports {j5[10]}] ;# J5-10
+#set_property -dict {PACKAGE_PIN E8  IOSTANDARD LVCMOS18} [get_ports {j5[11]}] ;# J5-11
+#set_property -dict {PACKAGE_PIN F8  IOSTANDARD LVCMOS18} [get_ports {j5[12]}] ;# J5-12
+
+## ---------------------------------------------------------------------------
+## Header J4 (2 x 4), bank 66, 1.8 V                                [measured]
+## ---------------------------------------------------------------------------
+## Even pins are GND. Two differential pairs: J4-1/3 and J4-5/7.
+## Single-ended:
+#set_property -dict {PACKAGE_PIN J13 IOSTANDARD LVCMOS18} [get_ports {j4[1]}] ;# J4-1
+#set_property -dict {PACKAGE_PIN H13 IOSTANDARD LVCMOS18} [get_ports {j4[3]}] ;# J4-3
+#set_property -dict {PACKAGE_PIN L12 IOSTANDARD LVCMOS18} [get_ports {j4[5]}] ;# J4-5
+#set_property -dict {PACKAGE_PIN K12 IOSTANDARD LVCMOS18} [get_ports {j4[7]}] ;# J4-7
+## or as LVDS pairs:
+#set_property -dict {PACKAGE_PIN J13 IOSTANDARD LVDS} [get_ports {j4_p[0]}]   ;# J4-1 (N = H13, J4-3)
+#set_property -dict {PACKAGE_PIN L12 IOSTANDARD LVDS} [get_ports {j4_p[1]}]   ;# J4-5 (N = K12, J4-7)
+
+## ---------------------------------------------------------------------------
 ## Optical-cage LEDs, bank 64, active high                          [verified]
 ## ---------------------------------------------------------------------------
 #set_property -dict {PACKAGE_PIN AJ8 IOSTANDARD LVCMOS33} [get_ports {cage_led[0]}] ;# cage 1 green

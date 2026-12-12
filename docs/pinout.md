@@ -71,6 +71,61 @@ internal pull-up), reading all pins before and after flipping each switch.
 Only use these pins as inputs. Early DDR4 test builds drove them high as a
 guess at the DDR4 reset; that is not needed (RESET_n is AD18).
 
+## Headers J5 and J4
+
+All signal pins go to bank 66, which runs at **1.8 V** (J5-13 carries 1.8 V,
+very probably the bank's VCCO). Use `LVCMOS18` for single-ended signals, or
+`LVDS` for the differential pairs. Don't connect 3.3 V logic directly.
+
+Found with the passive pin scan: every user pin an input with the internal
+pull-up, and each header pin touched to GND through 1 kΩ in turn; the pin
+that went low is the one connected. Supply and GND pins were measured with a
+multimeter. Pin 1 is the square pad.
+
+### J5 (2 × 10)
+
+<img src="images/header-j5.svg" alt="J5 pinout" width="560">
+
+| J5 pin | FPGA pin | Pin function | J5 pin | FPGA pin | Pin function |
+|---|---|---|---|---|---|
+| 1 | C8 | `IO_L3N_T0L_N5_AD15N_66` | 2 | A8 | `IO_T0U_N12_VRP_66` |
+| 3 | B9 | `IO_L2P_T0L_N2_66` | 4 | C9 | `IO_L5N_T0U_N9_AD14N_66` |
+| 5 | A9 | `IO_L2N_T0L_N3_66` | 6 | B10 | `IO_L4P_T0U_N6_DBC_AD7P_66` |
+| 7 | A10 | `IO_L4N_T0U_N7_DBC_AD7N_66` | 8 | D9 | `IO_L5P_T0U_N8_AD14P_66` |
+| 9 | D10 | `IO_L6N_T0U_N11_AD6N_66` | 10 | E10 | `IO_L6P_T0U_N10_AD6P_66` |
+| 11 | E8 | `IO_L1N_T0L_N1_DBC_66` | 12 | F8 | `IO_L1P_T0L_N0_DBC_66` |
+| 13 | 1.8 V | | 14 | ? | |
+| 15 | ? | | 16 | 3.3 V | |
+| 17 | ? | | 18 | ? | |
+| 19 | GND | | 20 | GND | |
+
+- Differential pairs (P / N): B9 / A9 (J5-3 / 5), B10 / A10 (J5-6 / 7),
+  D9 / C9 (J5-8 / 4), E10 / D10 (J5-10 / 9), F8 / E8 (J5-12 / 11).
+  C8 (J5-1, L3N) and A8 (J5-2) are single-ended here.
+- A8 is the bank's VRP pin. It reads like a normal floating I/O, so the board
+  doesn't use DCI and it is free as a user pin.
+- All 12 signals are in byte group T0 of bank 66. `DBC` pins (B10/A10, E8/F8)
+  can take a strobe/clock for that byte group.
+- J5-14, 15, 17 and 18 don't reach an FPGA user pin and aren't GND or a
+  supply as far as measured so far. Not identified.
+
+### J4 (2 × 4)
+
+<img src="images/header-j4.svg" alt="J4 pinout" width="560">
+
+| J4 pin | FPGA pin | Pin function | J4 pin | |
+|---|---|---|---|---|
+| 1 | J13 | `IO_L18P_T2U_N10_AD2P_66` | 2 | GND |
+| 3 | H13 | `IO_L18N_T2U_N11_AD2N_66` | 4 | GND |
+| 5 | L12 | `IO_L17P_T2U_N8_AD10P_66` | 6 | GND |
+| 7 | K12 | `IO_L17N_T2U_N9_AD10N_66` | 8 | GND |
+
+- Two differential pairs: J13 / H13 (J4-1 / 3) and L12 / K12 (J4-5 / 7), each
+  signal next to a GND pin. The layout suits two LVDS links (e.g. clock or
+  trigger in/out), or four single-ended 1.8 V signals.
+- None of them is a global-clock (`GC`) pin: a clock brought in here works,
+  but reaches the clock network through regular routing.
+
 ## PCIe
 
 The built-in PCIe block (`PCIE_3_1_X0Y0`) with lanes on GTH quad 225. Full table, IP
@@ -125,6 +180,5 @@ Not tested yet. What is known:
 
 | Item | Notes |
 |---|---|
-| Header J5 (2 × 10) | |
-| Header J4 (2 × 4) | |
+| J5 pins 14, 15, 17, 18 | Not an FPGA user pin, GND or a supply as far as measured |
 | 3-pin single-row header | |

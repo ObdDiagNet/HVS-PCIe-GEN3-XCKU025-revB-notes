@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="314" viewBox="0 0 640 314" font-family="Helvetica, Arial, sans-serif">
+<rect width="640" height="314" fill="#ffffff"/>
+<text x="320.0" y="30" font-size="20" font-weight="bold" text-anchor="middle">J4 (2 × 4)</text>
+<text x="320.0" y="52" font-size="13" fill="#555" text-anchor="middle">2 differential pairs on bank 66, each with GND</text>
+<rect x="278" y="58" width="84" height="142" rx="4" fill="#1e1e1e" stroke="#000"/>
+<rect x="291" y="69" width="18" height="18" fill="#2f6fb3" stroke="#ddd" stroke-width="1.5"/>
+<text x="300" y="82" font-size="10" fill="#fff" text-anchor="middle">1</text>
+<line x1="276" y1="78" x2="260" y2="78" stroke="#999"/>
+<text x="254" y="79" font-size="14" font-weight="bold" fill="#1b3f66" text-anchor="end">J13</text>
+<text x="254" y="92" font-size="10.5" fill="#666" text-anchor="end">IO_L18P_T2U_N10_AD2P_66</text>
+<circle cx="340" cy="78" r="9" fill="#333333" stroke="#ddd" stroke-width="1.5"/>
+<text x="340" y="82" font-size="10" fill="#fff" text-anchor="middle">2</text>
+<line x1="364" y1="78" x2="380" y2="78" stroke="#999"/>
+<text x="386" y="79" font-size="14" font-weight="bold" fill="#333333">GND</text>
+<circle cx="300" cy="112" r="9" fill="#2f6fb3" stroke="#ddd" stroke-width="1.5"/>
+<text x="300" y="116" font-size="10" fill="#fff" text-anchor="middle">3</text>
+<line x1="276" y1="112" x2="260" y2="112" stroke="#999"/>
+<text x="254" y="113" font-size="14" font-weight="bold" fill="#1b3f66" text-anchor="end">H13</text>
+<text x="254" y="126" font-size="10.5" fill="#666" text-anchor="end">IO_L18N_T2U_N11_AD2N_66</text>
+<circle cx="340" cy="112" r="9" fill="#333333" stroke="#ddd" stroke-width="1.5"/>
+<text x="340" y="116" font-size="10" fill="#fff" text-anchor="middle">4</text>
+<line x1="364" y1="112" x2="380" y2="112" stroke="#999"/>
+<text x="386" y="113" font-size="14" font-weight="bold" fill="#333333">GND</text>
+<circle cx="300" cy="146" r="9" fill="#2f6fb3" stroke="#ddd" stroke-width="1.5"/>
+<text x="300" y="150" font-size="10" fill="#fff" text-anchor="middle">5</text>
+<line x1="276" y1="146" x2="260" y2="146" stroke="#999"/>
+<text x="254" y="147" font-size="14" font-weight="bold" fill="#1b3f66" text-anchor="end">L12</text>
+<text x="254" y="160" font-size="10.5" fill="#666" text-anchor="end">IO_L17P_T2U_N8_AD10P_66</text>
+<circle cx="340" cy="146" r="9" fill="#333333" stroke="#ddd" stroke-width="1.5"/>
+<text x="340" y="150" font-size="10" fill="#fff" text-anchor="middle">6</text>
+<line x1="364" y1="146" x2="380" y2="146" stroke="#999"/>
+<text x="386" y="147" font-size="14" font-weight="bold" fill="#333333">GND</text>
+<circle cx="300" cy="180" r="9" fill="#2f6fb3" stroke="#ddd" stroke-width="1.5"/>
+<text x="300" y="184" font-size="10" fill="#fff" text-anchor="middle">7</text>
+<line x1="276" y1="180" x2="260" y2="180" stroke="#999"/>
+<text x="254" y="181" font-size="14" font-weight="bold" fill="#1b3f66" text-anchor="end">K12</text>
+<text x="254" y="194" font-size="10.5" fill="#666" text-anchor="end">IO_L17N_T2U_N9_AD10N_66</text>
+<circle cx="340" cy="180" r="9" fill="#333333" stroke="#ddd" stroke-width="1.5"/>
+<text x="340" y="184" font-size="10" fill="#fff" text-anchor="middle">8</text>
+<line x1="364" y1="180" x2="380" y2="180" stroke="#999"/>
+<text x="386" y="181" font-size="14" font-weight="bold" fill="#333333">GND</text>
+<circle cx="40" cy="236" r="7" fill="#2f6fb3"/>
+<text x="52" y="240" font-size="12" fill="#333">FPGA I/O, bank 66 (1.8 V)</text>
+<circle cx="245.0" cy="236" r="7" fill="#333333"/>
+<text x="257.0" y="240" font-size="12" fill="#333">GND</text>
+<text x="40" y="262" font-size="11.5" fill="#555">LnP / LnN = the two halves of differential pair n.</text>
+<text x="40" y="279" font-size="11.5" fill="#555">Pin 1 = square pad; odd pins in one row, even pins in the other.</text>
+<text x="40" y="296" font-size="11.5" fill="#555">Found by measurement (no schematic). Use 1.8 V signals only on the I/O pins.</text>
+</svg>
