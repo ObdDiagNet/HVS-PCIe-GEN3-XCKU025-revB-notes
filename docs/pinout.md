@@ -128,4 +128,3 @@ Not tested yet. What is known:
 | Header J5 (2 × 10) | |
 | Header J4 (2 × 4) | |
 | 3-pin single-row header | |
-| Two jumpers at the bracket | |
