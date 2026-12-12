@@ -193,6 +193,6 @@ Not tested yet. What is known:
 
 | Item | Notes |
 |---|---|
-| 3-pin single-row header | |
+| J2 connector | |
 | J7 connector| |
 | 3.5mm phone 3-pin connector | |
