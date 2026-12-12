@@ -70,6 +70,7 @@ internal pull-up), reading all pins before and after flipping each switch.
 
 ## Header J2
 
+3-pin, 1.25 mm pitch (a wire-to-board connector, not a 2.54 mm pin header).
 One signal on bank 64 (LVCMOS33) between 3.3 V and GND. The signal pin has a
 pull-up on the board, so it reads 1 when nothing is connected. Found with the
 pull-up scan by holding each pin to GND through 1 kΩ (`hdr_pin`); the supply
@@ -206,5 +207,5 @@ Not tested yet. What is known:
 
 | Item | Notes |
 |---|---|
-| J7 connector | |
+| J7 connector | 5 pins, 1.25 mm pitch |
 | 3.5mm phone 3-pin connector | |

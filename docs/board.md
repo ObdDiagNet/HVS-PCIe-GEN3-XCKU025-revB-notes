@@ -14,9 +14,9 @@ on the bracket and a fan-cooled heatsink.
 | Optical | One QSFP28 cage on the bracket | Lanes not tested yet. The KU025 GTH can't run 25G lanes, so 4 × 10G (40GbE or 4 × 10GbE breakout) is the realistic use |
 | Host interface | PCIe edge connector, x4 | Verified, Gen3 x4 |
 | Config flash | Macronix **MX25L12835F** (128 Mbit / 16 MB SPI), JEDEC ID `0xc22018` | Chip marking and JEDEC ID. Written with openFPGALoader ([jtag.md](jtag.md)) |
-| Headers | J4 (2 × 4), J5 (2 × 10, 2.00 mm pitch): 1.8 V I/O on bank 66 ([pinout.md](pinout.md#headers-j4-and-j5)); a 5-pin and a 3-pin single-row header | J4 / J5 mapped (J5-14, 15, 17, 18 open); single-row headers not mapped yet |
+| Headers | J4 (2 × 4), J5 (2 × 10, 2.00 mm pitch): 1.8 V I/O on bank 66 ([pinout.md](pinout.md#headers-j4-and-j5)); J2 (3-pin) and J7 (5-pin), 1.25 mm pitch | J4 / J5 / J2 mapped (J5-14, 15, 17, 18 open); J7 not mapped yet |
 | DIP switch | SW1, 2 positions | Mapped: SW1-1 = AH11, SW1-2 = AD11 ([pinout.md](pinout.md#dip-switch-sw1)) |
-| Header J2 | 3.3 V, signal, GND | Mapped: J2-2 = AE13, pull-up on the board ([pinout.md](pinout.md#header-j2)) |
+| Header J2 | 3-pin, 1.25 mm pitch: 3.3 V, signal, GND | Mapped: J2-2 = AE13, pull-up on the board ([pinout.md](pinout.md#header-j2)) |
 | Jumper J3 | 2-pin, one pin on GND | Mapped: AG10, fitted = 0 ([pinout.md](pinout.md#jumper-j3)) |
 | Other | 3.5 mm phone jack (3-pin), jumpers at the bracket, fan connector | Not mapped yet |
 | Cooling | Heatsink and fan on the FPGA |

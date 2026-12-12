@@ -62,7 +62,7 @@
 #set_false_path -from [get_ports {sw1[*]}]
 
 ## ---------------------------------------------------------------------------
-## Header J2, bank 64                                               [measured]
+## Header J2 (3-pin, 1.25 mm pitch), bank 64                        [measured]
 ## ---------------------------------------------------------------------------
 ## J2-1 = 3.3 V, J2-2 = signal (pull-up on the board, reads 1 when open), J2-3 = GND.
 #set_property -dict {PACKAGE_PIN AE13 IOSTANDARD LVCMOS33} [get_ports {j2}] ;# J2-2
