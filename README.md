@@ -24,7 +24,7 @@ design running in a Linux PC.
 | PCIe x4 Gen3, own build (8 GT/s x4) | ✅ |
 | PCIe PERST# (K22) | ✅ |
 | DDR4 (4 × K4A4G165WE): banks and clock pins | ✅ |
-| DDR4: full bit mapping | 🔧 in progress ([docs/ddr4.md](docs/ddr4.md)) |
+| DDR4: full pinout, DDR4 IP calibrates at DDR4-1600 | ✅ ([docs/ddr4.md](docs/ddr4.md)) |
 | Optical cages: lanes and control pins | ❓ not yet tested |
 | Headers J4 / J5, DIP switch, jumpers | ❓ not yet mapped |
 | SPI configuration flash, MX25L12835F (16 MB) | ❓ identified, not yet read or written (holds the factory design) |
@@ -36,7 +36,7 @@ design running in a Linux PC.
 | [docs/board.md](docs/board.md) | Board overview: parts, FPGA resources, I/O banks, power, LEDs, factory design |
 | [docs/pinout.md](docs/pinout.md) | Pinout: clocks, LEDs, PCIe, DDR4, optical cages, unmapped items |
 | [docs/pcie.md](docs/pcie.md) | PCIe lanes, reference clock, PERST#, IP settings, Linux re-enumeration |
-| [docs/ddr4.md](docs/ddr4.md) | DDR4: what is known, how it was found, current pinout candidates |
+| [docs/ddr4.md](docs/ddr4.md) | DDR4: pinout, DDR4 IP settings, how the pinout was found |
 | [docs/jtag.md](docs/jtag.md) | JTAG cable, Vivado and OpenOCD setup, boundary-scan notes |
 | [constraints/](constraints/) | Master XDC for the board (everything commented out) and a PCIe XDC |
 | [examples/](examples/) | Bring-up bitstream: LED running light and blinking cage LEDs from the 100 MHz clock |

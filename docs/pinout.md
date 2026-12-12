@@ -73,15 +73,15 @@ settings and XDC: [pcie.md](pcie.md).
 
 ## DDR4
 
-Four x16 chips form a 64-bit bus. Banks and the clock are known; the
-bit-level mapping is still being worked out. See [ddr4.md](ddr4.md).
+Four x16 chips form a 64-bit bus. The full pinout is known and the Xilinx
+DDR4 IP calibrates at DDR4-1600. Pin tables and IP settings: [ddr4.md](ddr4.md).
 
 | Group | Bank | Status |
 |---|---|---|
-| Address/command (25 pins) | 45 | Pins known, signal assignment partly known |
-| CK_t / CK_c | AL18 / AL17 (bank 45) | Verified (toggling with the factory design) |
-| Data bytes 0–3 | 44 | Bank known |
-| Data bytes 4–7 | 46 | Bank known |
+| Address/command (25 pins, RESET_n = AD18) | 45 | Verified (each signal identified, IP calibrates) |
+| CK_t / CK_c | AL18 / AL17 (bank 45) | Verified |
+| Data bytes 0–3 | 44 | Verified |
+| Data bytes 4–7 | 46 | Verified |
 
 ## Optical cages
 
