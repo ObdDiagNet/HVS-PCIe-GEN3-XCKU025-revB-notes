@@ -4,6 +4,9 @@
 64-bit DDR4, two 10G optical cages).
 The silkscreen reads "HVS HyVISION SYSTEM" and "PCIe Gen3 REV.B".
 
+Vivado part: **`xcku025-ffva1156-1-c`**. All builds in these notes use it.
+Nobody has checked the speed grade and temperature range against the chip marking.
+
 There is no schematic and no vendor pin file for this card. Every pin in these
 notes was found by measurement on real hardware: JTAG scans of all user I/O,
 frequency meters on the transceiver clock inputs, and the card's own factory

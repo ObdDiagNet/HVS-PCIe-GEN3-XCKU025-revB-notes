@@ -8,7 +8,7 @@ on the bracket and a fan-cooled heatsink.
 
 | Item | Details | Source |
 |---|---|---|
-| FPGA | Xilinx Kintex UltraScale **XCKU025-FFVA1156** | Recognized via JTAG (IDCODE `0x13824093`). Speed grade not read from the marking; the builds in this repository use `-1-c` |
+| FPGA | Xilinx Kintex UltraScale **XCKU025-FFVA1156** | Recognized via JTAG (IDCODE `0x13824093`). Speed grade not read from the marking; the builds in this repository use Vivado part `xcku025-ffva1156-1-c` |
 | DDR4 | Samsung **K4A4G165WE-BCRC** × 4 (4 Gbit, 256M × 16, DDR4-2400) = 64-bit, 2 GB | Chip marking |
 | Clocks | 100 MHz LVDS oscillator (AH18/AH17); 156.25 MHz transceiver clock (MGTREFCLK0_226); second 100 MHz oscillator (MGTREFCLK1_224) | All three measured |
 | Optical | Two 10G optical cages on the bracket | Lanes not tested yet |
