@@ -206,5 +206,5 @@ Not tested yet. What is known:
 
 | Item | Notes |
 |---|---|
-| J7 connector | 5 pins. J7-5 = GND. Pins 1–4 are not pulled-up FPGA inputs (no change in the pull-up scan when held to GND through 1 kΩ, AG12 included); voltages and pull-down scan still to do |
+| J7 connector | |
 | 3.5mm phone 3-pin connector | |
