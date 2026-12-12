@@ -1,66 +1,57 @@
-# JTAG connection
+# JTAG Connection
 
 ## JTAG connector on the board
 
-*To be documented: connector position, pin order and VREF voltage.*
+The board has two 6-pin JTAG connectors, **J11** and **J13**, with the same
+pinout. J11 is not populated. J13 pin order, counting from the DIP switch side:
+
+Molex 1.25 mm 51021-0600
+
+| Position (from DIP switch side) | Signal |
+|---|---|
+| 1 | TMS |
+| 2 | TDI |
+| 3 | TDO |
+| 4 | TCK |
+| 5 | GND |
+| 6 | VREF |
+
+- VREF is a voltage the programmer uses as the reference for signal levels. Do not drive voltage into it from outside.
+- **Do not connect a 3.3 V programmer directly.** You need level shifting.
 
 ## Programmers
 
-| Programmer | Notes |
-|---|---|
-| FT232H module set up as a Digilent cable (EEPROM reports "Digilent USB Device") | Works with the Vivado hardware manager (Digilent driver) and with OpenOCD. Used for everything in these notes |
-| AMD/Xilinx Platform Cable USB II, or Vivado-compatible clones | Should work with the Vivado hardware manager; not tested |
-| Digilent JTAG-HS2 / HS3 | Should work with Vivado; not tested |
+| Programmer | 1.8V | Notes |
+|---|---|---|
+| AMD/Xilinx Platform Cable USB II, or Vivado-compatible clones | yes | Works with the Vivado hardware manager. Used for the tested designs |
+| [Digilent JTAG-HS2 / HS3](https://digilent.com/shop/jtag-hs3-programming-cable/) | yes (1.8–5V) | Works with both Vivado and openFPGALoader |
+| FT232H / FT2232H module | **no** (3.3V) | Needs a level shifter that supports 1.8V. With openFPGALoader |
 
-**Note:** if your FT232H cable is already seen by Vivado as a Digilent
-cable, don't run `program_ftdi -write` on it. It rewrites the EEPROM and
-the Digilent identity is lost.
+**Note:** do not use openFPGALoader from Ubuntu repository, it is outdated, download and build it from https://github.com/trabucayre/openFPGALoader/
 
-## Vivado
+<img src="images/programmer.png" alt="Xilinx-compatible USB JTAG programmer clone" width="300" height="250">
 
-Expected device: `xcku025_0`, IDCODE `0x13824093`, IR length 6.
+**Note:** You can use a simple programmer based on ft232h and level shifter, see https://github.com/applesorce/HVS-PCIe-DP01-notes/blob/main/docs/jtag.md
+<br>
 
-```tcl
-open_hw_manager
-connect_hw_server
-open_hw_target
-set dev [lindex [get_hw_devices xcku025*] 0]
-current_hw_device $dev
-set_property PROGRAM.FILE design.bit $dev
-program_hw_devices $dev
-```
+## Software
 
-If the hardware manager is already connected, `connect_hw_server` fails with
-`Labtoolstcl 44-586`. Skip it and `open_hw_target` in that case.
+Use openFPGALoader or Vivado hardware manager.
 
-## OpenOCD
-
-OpenOCD 0.12's `interface/ftdi/digilent-hs2.cfg` matches the USB description
-"Digilent Adept USB Device" and doesn't find an FT232H that reports
-"Digilent USB Device". This configuration works:
-
-```tcl
-# ft232h-hs2.cfg
-adapter driver ftdi
-ftdi vid_pid 0x0403 0x6014
-ftdi channel 0
-ftdi layout_init 0x00e8 0x60eb
-reset_config none
-transport select jtag
-adapter speed 1000
-jtag newtap ku025 tap -irlen 6 -expected-id 0x13824093
-```
+Check detection:
 
 ```sh
-openocd -f ft232h-hs2.cfg -c "init; scan_chain; shutdown"
+openFPGALoader -c ft232 --detect
 ```
 
-## Boundary scan
+If everything is connected correctly, it reports idcode `0x3647093`, manufacturer xilinx, family kintex7, model xc7k70t, irlength 6.
 
-- The boundary-scan register is 1743 bits long; the cell map comes from
-  Vivado's BSDL file `xcku025_ffva1156.bsd`. SAMPLE is IR `000001`.
-- **SAMPLE disturbs the running factory design:** afterwards its PCIe BARs
-  read `0xFFFFFFFF` until the next cold boot. A plain `init` / `scan_chain`
-  doesn't.
-- A boundary-scan viewer (TopJTAG Probe) was used to watch the DDR4 pins
-  while the factory design runs; see [ddr4.md](ddr4.md).
+Program SRAM:
+
+```sh
+openFPGALoader -c ft232 -m design.bit
+```
+
+Program flash (the spiOverJtag bridge is selected automatically; 8 MB, N25Q64):
+```sh
+openFPGALoader -c ft232 --fpga-part xc7k70tfbg676 -f --verify design.bit
