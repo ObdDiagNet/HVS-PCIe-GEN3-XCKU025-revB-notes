@@ -102,12 +102,12 @@
 #set_property -dict {PACKAGE_PIN F8  IOSTANDARD LVCMOS18} [get_ports {j5[12]}] ;# J5-12
 
 ## ---------------------------------------------------------------------------
-## Optical-cage LEDs, bank 64, active high                          [verified]
+## Optical-cage LEDs LED11 (cage 1) / LED12 (cage 2), bank 64, active high                          [verified]
 ## ---------------------------------------------------------------------------
-#set_property -dict {PACKAGE_PIN AJ8 IOSTANDARD LVCMOS33} [get_ports {cage_led[0]}] ;# cage 1 green
-#set_property -dict {PACKAGE_PIN AH8 IOSTANDARD LVCMOS33} [get_ports {cage_led[1]}] ;# cage 1 red
-#set_property -dict {PACKAGE_PIN AG9 IOSTANDARD LVCMOS33} [get_ports {cage_led[2]}] ;# cage 2 green
-#set_property -dict {PACKAGE_PIN AH9 IOSTANDARD LVCMOS33} [get_ports {cage_led[3]}] ;# cage 2 red
+#set_property -dict {PACKAGE_PIN AJ8 IOSTANDARD LVCMOS33} [get_ports {cage_led[0]}] ;# LED11 cage 1 green
+#set_property -dict {PACKAGE_PIN AH8 IOSTANDARD LVCMOS33} [get_ports {cage_led[1]}] ;# LED11 cage 1 red
+#set_property -dict {PACKAGE_PIN AG9 IOSTANDARD LVCMOS33} [get_ports {cage_led[2]}] ;# LED12 cage 2 green
+#set_property -dict {PACKAGE_PIN AH9 IOSTANDARD LVCMOS33} [get_ports {cage_led[3]}] ;# LED12 cage 2 red
 #set_false_path -to [get_ports {cage_led[*]}]
 
 ## ---------------------------------------------------------------------------

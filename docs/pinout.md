@@ -50,10 +50,10 @@ No schematic was available. How each item was found:
 
 | LED | FPGA pin | Pin function |
 |---|---|---|
-| Cage 1 green | AJ8 | `IO_L23N_T3U_N9_64` |
-| Cage 1 red | AH8 | `IO_L18N_T2U_N11_AD2N_64` |
-| Cage 2 green | AG9 | `IO_L14N_T2L_N3_GC_64` |
-| Cage 2 red | AH9 | `IO_L18P_T2U_N10_AD2P_64` |
+| LED11 (cage 1) green | AJ8 | `IO_L23N_T3U_N9_64` |
+| LED11 (cage 1) red | AH8 | `IO_L18N_T2U_N11_AD2N_64` |
+| LED12 (cage 2) green | AG9 | `IO_L14N_T2L_N3_GC_64` |
+| LED12 (cage 2) red | AH9 | `IO_L18P_T2U_N10_AD2P_64` |
 
 See [board.md](board.md#leds) for LED1, LED2 and LED13 (not connected to the FPGA).
 

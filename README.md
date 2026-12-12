@@ -20,7 +20,7 @@ design running in a Linux PC.
 | JTAG detection and SRAM programming (IDCODE `0x13824093`) | ✅ |
 | 100 MHz differential board clock (AH18/AH17) | ✅ |
 | On-board LEDs LED3–LED10 (active high) | ✅ |
-| Optical-cage LEDs, 2 green + 2 red (active high) | ✅ |
+| Optical-cage LEDs LED11 (cage 1) and LED12 (cage 2), green + red each (active high) | ✅ |
 | 156.25 MHz transceiver reference clock, MGTREFCLK0_226 (V6/V5) | ✅ measured |
 | Second 100 MHz oscillator, MGTREFCLK1_224 (AD6/AD5) | ✅ measured |
 | PCIe x4 Gen3, own build (8 GT/s x4) | ✅ |
@@ -89,7 +89,7 @@ voltages haven't been measured on the board.
 |---|---|---|
 | Clock, 100 MHz | AH18 / AH17 (LVDS) | Verified |
 | LEDs LED3–LED10 | AK11, AG11, AE11, AJ11, AF10, AJ10, AL8, AK8 (active high) | Verified |
-| Cage LEDs | AJ8, AH8, AG9, AH9 (active high) | Verified |
+| Cage LEDs LED11 / LED12 | AJ8, AH8 (LED11) / AG9, AH9 (LED12) (active high) | Verified |
 | PCIe PERST# | K22 (LVCMOS18) | Verified |
 | PCIe refclk | AB6 / AB5 | Verified |
 
