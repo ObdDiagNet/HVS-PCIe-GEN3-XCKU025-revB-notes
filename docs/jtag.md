@@ -54,4 +54,4 @@ openFPGALoader -c ft232 -m design.bit
 
 Program flash, Macronix MX25L12835F 128-Mbit (16 MB) flash chip
 ```sh
-openFPGALoader -c ft232 --fpga-part xcku025ffva1156 -f --verify design.bit
+openFPGALoader -c ft232 --fpga-part xcku025-ffva1156 -f --verify design.bit
