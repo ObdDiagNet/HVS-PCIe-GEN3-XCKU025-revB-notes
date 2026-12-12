@@ -48,15 +48,6 @@ The DCI reference resistor (VRP) is fitted on banks 44, 45 and 46 only. Banks
 64 and 65 are probably at 3.3 V (the LEDs work with `LVCMOS33`), but that hasn't
 been measured. Details are in [pinout.md](pinout.md).
 
-## Power
-
-The card is powered from the PCIe slot. It also starts on the bench with the
-same supply (all bench tests used it), but some things only work in a PC:
-
-- the PCIe slot reference clock (AB6/AB5) comes from the slot;
-- the second 100 MHz oscillator (AD6/AD5) reads as noise on the bench and runs
-  at 100.33 MHz in a PC.
-
 ## JTAG
 
 See [jtag.md](jtag.md). A Digilent-compatible FT232H cable works with Vivado.

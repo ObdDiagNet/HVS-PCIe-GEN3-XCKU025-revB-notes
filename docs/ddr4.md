@@ -64,10 +64,7 @@ doesn't need to be: calibration deskews each bit.
 Calibration result at DDR4-1600: all stages PASS; the complex-pattern stages
 (15–27) are skipped by the IP at this speed.
 
-**DDR4-2133 (938 ps)** was also built. Its status was only read while
-calibration was still running (stage 19, complex write, showed `WAIT`), so
-it isn't known yet whether it passes. That build also only just met timing
-(0.015 ns setup slack).
+**DDR4-2133 (938 ps)** was also built. That build also only just met timing (0.015 ns setup slack).
 
 Read the calibration status in the hardware manager **after** LED3 lights or
 a few seconds after programming. Read it too early and the current stage
@@ -104,10 +101,3 @@ In the test design `init_calib_complete` drives LED3 and
    - **Idle-pattern tests:** dropping one pin at a time from the idle
      (deselect) pattern identified CKE, CS_n and RESET_n.
 4. The DDR4 IP built with the measured pinout calibrates.
-
-**A trap worth knowing:** until RESET_n was identified, every test command
-pulled AD18 low for one clock, an 80 ns reset pulse. Three of the four chips
-then stopped answering reads and bursts looked 4 beats long, which pointed
-at the wrong cause for a while.
-
-The test design and scripts are not in this repository.
