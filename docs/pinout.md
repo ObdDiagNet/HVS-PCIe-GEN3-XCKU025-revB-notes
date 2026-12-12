@@ -197,3 +197,4 @@ Not tested yet. What is known:
 | Item | Notes |
 |---|---|
 | 3-pin single-row header | |
+| 3.5mm phone 3-pin connector | |
