@@ -196,5 +196,4 @@ Not tested yet. What is known:
 
 | Item | Notes |
 |---|---|
-| J5 pins 14, 15, 17, 18 | Not an FPGA user pin, GND or a supply as far as measured |
 | 3-pin single-row header | |
