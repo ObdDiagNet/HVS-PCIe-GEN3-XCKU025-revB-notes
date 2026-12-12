@@ -129,4 +129,3 @@ Not tested yet. What is known:
 | Header J4 (2 × 4) | |
 | 5-pin and 3-pin single-row headers | |
 | Two jumpers at the bracket | |
-| Configuration flash | Macronix MX25L12835F (16 MB). Not yet read or written |

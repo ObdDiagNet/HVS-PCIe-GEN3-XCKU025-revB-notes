@@ -13,7 +13,7 @@ on the bracket and a fan-cooled heatsink.
 | Clocks | 100 MHz LVDS oscillator (AH18/AH17); 156.25 MHz transceiver clock (MGTREFCLK0_226); second 100 MHz oscillator (MGTREFCLK1_224) | All three measured |
 | Optical | Two 10G optical cages on the bracket | Lanes not tested yet |
 | Host interface | PCIe edge connector, x4 | Verified, Gen3 x4 |
-| Config flash | Macronix **MX25L12835F** (128 Mbit / 16 MB SPI) | Chip marking. Holds the factory design |
+| Config flash | Macronix **MX25L12835F** (128 Mbit / 16 MB SPI), JEDEC ID `0xc22018` | Chip marking and JEDEC ID. Written with openFPGALoader ([jtag.md](jtag.md)) |
 | Headers | J5 (2 × 10), J4 (2 × 4), a 5-pin and a 3-pin single-row header | Not mapped yet |
 | DIP switch | SW1, 2 positions | Mapped: SW1-1 = AH11, SW1-2 = AD11 ([pinout.md](pinout.md#dip-switch-sw1)) |
 | Other | Two jumpers at the bracket, fan connector | Not mapped yet |
@@ -101,5 +101,8 @@ The configuration flash holds a PCIe design that loads at power-up:
 | BAR1 | 64 KB, Xilinx XDMA register block (identifiers `0x1fc0xxxx`–`0x1fc6xxxx`) |
 | Engine | XDMA, AXI memory-mapped, 2 H2C + 2 C2H channels |
 
-Programming over JTAG replaces it only until the next power cycle. The flash
-hasn't been read or written yet, so there is no backup of this design.
+Programming over JTAG replaces it only until the next power cycle.
+
+On this board the flash has since been rewritten with the DDR4 test design
+(see [jtag.md](jtag.md#adding-xcku025-support-to-openfpgaloader)), so the
+factory design no longer loads at power-up.

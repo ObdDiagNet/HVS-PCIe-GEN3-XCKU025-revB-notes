@@ -154,3 +154,24 @@ f. Copy it to openFPGALoader's data folder (`/usr/local/share/openFPGALoader/`
 
 Then `--dump-flash` and `-f` work with `--fpga-part xcku025-ffva1156` (part
 name with a hyphen, as in the bridge file name).
+
+**Tested:** the flash was written with this bridge (DDR4 test design,
+`ddr4_final1600.bit`, at 6 MHz JTAG). Erase, write and verify all completed.
+Output, shortened:
+
+```
+Use: /usr/local/share/openFPGALoader/spiOverJtag_xcku025-ffva1156.bit.gz
+Load SRAM: [==================================================] 100.00%
+SOJ version: 2.000000
+JEDEC ID: 0xc22018
+Detected: Macronix MX25L12833 256 sectors size: 128Mb
+start addr: 00000000, end_addr: 00f44000
+Erasing / Writing / Verifying write ... Done
+```
+
+- openFPGALoader names the chip MX25L12833: it has the same JEDEC ID
+  (`0xc22018`) as the MX25L12835F on the board, and is handled the same way.
+- `Unknown key SW_HDR_SHA256` comes from a header field that newer Vivado
+  versions write into the .bit file. It's harmless.
+- An uncompressed XCKU025 bitstream takes about 15.3 MB of the 16 MB flash
+  (`end_addr 0xf44000`).
