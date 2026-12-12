@@ -13,7 +13,7 @@ on the bracket and a fan-cooled heatsink.
 | Clocks | 100 MHz LVDS oscillator (AH18/AH17); 156.25 MHz transceiver clock (MGTREFCLK0_226); second 100 MHz oscillator (MGTREFCLK1_224) | All three measured |
 | Optical | Two 10G optical cages on the bracket | Lanes not tested yet |
 | Host interface | PCIe edge connector, x4 | Verified, Gen3 x4 |
-| Config flash | Not identified yet | Holds the factory design |
+| Config flash | Macronix **MX25L12835F** (128 Mbit / 16 MB SPI) | Chip marking. Holds the factory design |
 | Headers | J5 (2 × 10), J4 (2 × 4), a 5-pin and a 3-pin single-row header | Not mapped yet |
 | Other | 2-position DIP switch, two jumpers at the bracket, fan connector | Not mapped yet |
 | Cooling | Heatsink and fan on the FPGA |

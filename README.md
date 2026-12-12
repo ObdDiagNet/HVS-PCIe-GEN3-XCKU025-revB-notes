@@ -27,7 +27,7 @@ design running in a Linux PC.
 | DDR4: full bit mapping | 🔧 in progress ([docs/ddr4.md](docs/ddr4.md)) |
 | Optical cages: lanes and control pins | ❓ not yet tested |
 | Headers J4 / J5, DIP switch, jumpers | ❓ not yet mapped |
-| SPI configuration flash | ❓ not yet tested (holds the factory design) |
+| SPI configuration flash, MX25L12835F (16 MB) | ❓ identified, not yet read or written (holds the factory design) |
 
 ## Directory layout
 

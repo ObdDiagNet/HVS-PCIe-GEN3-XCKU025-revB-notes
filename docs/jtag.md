@@ -52,6 +52,6 @@ Program SRAM:
 openFPGALoader -c ft232 -m design.bit
 ```
 
-Program flash (the spiOverJtag bridge is selected automatically; 8 MB, N25Q64):
+Program flash, Macronix MX25L12835F is a 128-Mbit (16 MB) flash chip
 ```sh
-openFPGALoader -c ft232 --fpga-part xc7k70tfbg676 -f --verify design.bit
+openFPGALoader -c ft232 --fpga-part xcku025-ffva1156 -f --verify design.bit

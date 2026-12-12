@@ -116,4 +116,4 @@ Not tested yet. What is known:
 | 5-pin and 3-pin single-row headers | |
 | DIP switch (2 positions) | Doesn't affect the DDR4. The factory design was tested with both switches ON |
 | Two jumpers at the bracket | |
-| Configuration flash | |
+| Configuration flash | Macronix MX25L12835F (16 MB). Not yet read or written |
