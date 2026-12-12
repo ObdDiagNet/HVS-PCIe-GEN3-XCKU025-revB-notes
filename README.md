@@ -29,6 +29,7 @@ design running in a Linux PC.
 | Optical cages: lanes and control pins | ❓ not yet tested |
 | Headers J4 (2 × 4) and J5 (2 × 10, 2.00 mm pitch): 16 I/O on bank 66, 1.8 V | ✅ measured ([docs/pinout.md](docs/pinout.md#headers-j4-and-j5)) |
 | Jumper J3 (AG10, fitted = 0) | ✅ measured ([docs/pinout.md](docs/pinout.md#jumper-j3)) |
+| 3-pin single-row header, 3.5 mm phone jack (3-pin) | ❓ not mapped yet ([docs/pinout.md](docs/pinout.md#not-mapped-yet)) |
 | SPI configuration flash, MX25L12835F (16 MB) | ✅ written and verified with openFPGALoader ([docs/jtag.md](docs/jtag.md)) |
 
 ## Directory layout

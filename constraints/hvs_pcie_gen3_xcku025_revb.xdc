@@ -86,6 +86,8 @@
 ## ---------------------------------------------------------------------------
 ## J5-13 = 1.8 V, J5-16 = 3.3 V, J5-19/20 = GND, J5-14/15/17/18 unknown.
 ## Differential pairs (P/N): B9/A9, B10/A10, D9/C9, E10/D10, F8/E8.
+## A8 is bank 66's VRP pin; the board doesn't use DCI there, so it is a free
+## user pin.
 #set_property -dict {PACKAGE_PIN C8  IOSTANDARD LVCMOS18} [get_ports {j5[1]}]  ;# J5-1
 #set_property -dict {PACKAGE_PIN A8  IOSTANDARD LVCMOS18} [get_ports {j5[2]}]  ;# J5-2
 #set_property -dict {PACKAGE_PIN B9  IOSTANDARD LVCMOS18} [get_ports {j5[3]}]  ;# J5-3

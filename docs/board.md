@@ -17,7 +17,7 @@ on the bracket and a fan-cooled heatsink.
 | Headers | J4 (2 × 4), J5 (2 × 10, 2.00 mm pitch): 1.8 V I/O on bank 66 ([pinout.md](pinout.md#headers-j4-and-j5)); a 5-pin and a 3-pin single-row header | J4 / J5 mapped (J5-14, 15, 17, 18 open); single-row headers not mapped yet |
 | DIP switch | SW1, 2 positions | Mapped: SW1-1 = AH11, SW1-2 = AD11 ([pinout.md](pinout.md#dip-switch-sw1)) |
 | Jumper J3 | 2-pin, one pin on GND | Mapped: AG10, fitted = 0 ([pinout.md](pinout.md#jumper-j3)) |
-| Other | Jumpers at the bracket, fan connector | Not mapped yet |
+| Other | 3.5 mm phone jack (3-pin), jumpers at the bracket, fan connector | Not mapped yet |
 | Cooling | Heatsink and fan on the FPGA |
 
 ## FPGA resources (XCKU025)
