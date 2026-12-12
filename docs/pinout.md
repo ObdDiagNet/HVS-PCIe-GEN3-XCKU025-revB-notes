@@ -127,5 +127,5 @@ Not tested yet. What is known:
 |---|---|
 | Header J5 (2 × 10) | |
 | Header J4 (2 × 4) | |
-| 5-pin and 3-pin single-row headers | |
+| 3-pin single-row header | |
 | Two jumpers at the bracket | |
