@@ -71,6 +71,19 @@ internal pull-up), reading all pins before and after flipping each switch.
 Only use these pins as inputs. Early DDR4 test builds drove them high as a
 guess at the DDR4 reset; that is not needed (RESET_n is AD18).
 
+## Jumper J3
+
+2-pin jumper, one pin on GND. The other pin goes to **AG10** (bank 64,
+LVCMOS33), which has a pull-up on the board. Found by touching the J3 signal
+pin to GND through 1 kΩ with the passive pin scan loaded.
+
+| Jumper | FPGA pin | Pin function | Open | Fitted |
+|---|---|---|---|---|
+| J3 | AG10 | `IO_L13N_T2L_N1_GC_QBC_64` | 1 | 0 |
+
+A user option input: what it selects is up to the design. Use it as an input
+only (the jumper shorts the pin to GND).
+
 ## Headers J5 and J4
 
 All signal pins go to bank 66, which runs at **1.8 V** (J5-13 carries 1.8 V,
@@ -169,13 +182,13 @@ Not tested yet. What is known:
   | `MGTH*2_226` | T2 / T1 | U4 / U3 |
   | `MGTH*3_226` | P2 / P1 | R4 / R3 |
 
-- Bank 64 has 10 more pins with a pull resistor on the board, very probably the
+- Bank 64 has 9 more pins with a pull resistor on the board, very probably the
   cage control signals (TX_DISABLE, LOS, MOD_ABS, RS0/RS1, I2C):
 
   | Reads | Pins |
   |---|---|
   | Low (pull-down) | AK12 (AD11 and AH11 are [SW1](#dip-switch-sw1)) |
-  | High (pull-up) | AD10, AE10, AE13, AE8, AF8, AF9, AG10, AH12, AH13 |
+  | High (pull-up) | AD10, AE10, AE13, AE8, AF8, AF9, AH12, AH13 (AG10 is [J3](#jumper-j3)) |
 
 - AG12 (bank 64) toggles by itself: a live input signal of unknown origin.
 

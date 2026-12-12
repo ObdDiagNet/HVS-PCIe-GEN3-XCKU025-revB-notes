@@ -28,7 +28,8 @@ design running in a Linux PC.
 | DIP switch SW1 (AH11 / AD11) | ✅ measured ([docs/pinout.md](docs/pinout.md#dip-switch-sw1)) |
 | Optical cages: lanes and control pins | ❓ not yet tested |
 | Headers J5 (2 × 10, 2.00 mm pitch) and J4 (2 × 4): 16 I/O on bank 66, 1.8 V | ✅ measured ([docs/pinout.md](docs/pinout.md#headers-j5-and-j4)) |
-| Jumpers | ❓ not yet mapped |
+| Jumper J3 (AG10, fitted = 0) | ✅ measured ([docs/pinout.md](docs/pinout.md#jumper-j3)) |
+| Other jumpers | ❓ not yet mapped |
 | SPI configuration flash, MX25L12835F (16 MB) | ✅ written and verified with openFPGALoader ([docs/jtag.md](docs/jtag.md)) |
 
 ## Directory layout

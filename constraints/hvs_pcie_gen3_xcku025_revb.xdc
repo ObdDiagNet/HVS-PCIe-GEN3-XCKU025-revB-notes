@@ -62,6 +62,13 @@
 #set_false_path -from [get_ports {sw1[*]}]
 
 ## ---------------------------------------------------------------------------
+## Jumper J3, bank 64                                               [measured]
+## ---------------------------------------------------------------------------
+## 2-pin jumper to GND, pull-up on the board: open = 1, fitted = 0. Input only.
+#set_property -dict {PACKAGE_PIN AG10 IOSTANDARD LVCMOS33} [get_ports {j3}]
+#set_false_path -from [get_ports {j3}]
+
+## ---------------------------------------------------------------------------
 ## Header J5 (2 x 10, 2.00 mm pitch), bank 66, 1.8 V                [measured]
 ## ---------------------------------------------------------------------------
 ## J5-13 = 1.8 V, J5-16 = 3.3 V, J5-19/20 = GND, J5-14/15/17/18 unknown.
@@ -114,7 +121,7 @@
 ## Bank 64 pins with a pull resistor on the board, probably cage control
 ## (TX_DISABLE, LOS, MOD_ABS, RS0/RS1, I2C), functions unknown:
 ##   pulled low:  AK12   (AD11 / AH11 are DIP switch SW1, see above)
-##   pulled high: AD10 AE10 AE13 AE8 AF8 AF9 AG10 AH12 AH13
+##   pulled high: AD10 AE10 AE13 AE8 AF8 AF9 AH12 AH13   (AG10 is jumper J3)
 ## AG12 toggles by itself (a live signal).
 
 ## ---------------------------------------------------------------------------
