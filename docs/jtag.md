@@ -18,7 +18,7 @@ Molex 1.25 mm 51021-0600
 ## Programmers
 
 | Programmer | Notes |
-|---|---|---|
+|---|---|
 | AMD/Xilinx Platform Cable USB II, or Vivado-compatible clones | Works with the Vivado hardware manager. Used for the tested designs |
 | [Digilent JTAG-HS2 / HS3](https://digilent.com/shop/jtag-hs3-programming-cable/) | Works with both Vivado and openFPGALoader |
 | FT232H / FT2232H module | Works with openFPGALoader |
