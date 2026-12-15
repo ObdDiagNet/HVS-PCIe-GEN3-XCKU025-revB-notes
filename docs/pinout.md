@@ -205,14 +205,35 @@ after being released (weak pull-up or high capacitance). It may be one of the
 module inputs (ModSelL, ResetL, LPMode), which are weakly pulled up inside a
 module.
 
+### Lanes (lane 1 measured)
+
+QSFP lane 1 is GT channel **X0Y8** (`MGTH*0_226`). A 10GBASE-R link to a
+10G NIC works on it: 156.25 MHz reference clock on `MGTREFCLK0_226` (V6/V5),
+QPLL0, 10.3125 Gb/s.
+
+| QSFP lane | GT channel | RX P / N | TX P / N | RX polarity | TX polarity |
+|---|---|---|---|---|---|
+| 1 | X0Y8 (`MGTH*0_226`) | Y2 / Y1 | AA4 / AA3 | Normal | Normal works (see below) |
+| 2–4 | X0Y9–X0Y11, order unknown | | | | |
+
+How it was found: a QSA adapter with an SFP+ direct-attach cable to a 10G NIC
+(QSA = QSFP lane 1 only). One bitstream per quad 226 channel, each running
+the Xilinx 10GBASE-R PCS/PMA core with XGMII idles. Only X0Y8 reached block
+lock, and only with RX polarity normal. The NIC showed link up at 10000 Mb/s.
+The NIC linked with TX polarity normal and inverted, so it corrects polarity
+itself; whether the board swaps the TX pair is not known. Normal works.
+
+QPLL0 locked and the core came out of reset on all four channels, so the
+reference clock reaches the whole quad. Lanes 2–4 need a QSFP+ to 4 × SFP+
+breakout cable or a QSFP loopback plug to map.
+
 ### Still unknown
 
-IntL, ModSelL, ResetL, LPMode and the lane mapping. A QSA adapter
+IntL, ModSelL, ResetL, LPMode, and the order of lanes 2–4. A QSA adapter
 ignores ModSelL, ResetL and LPMode, so those need a real QSFP+ module or
 direct-attach cable to find.
 
-- The 156.25 MHz reference clock is on `MGTREFCLK0_226` (V6/V5), so the four
-  QSFP28 lanes are very probably on quad 226. PCIe uses quad 225.
+- Quad 226 channels (PCIe uses quad 225):
 
   | Channel | RX P / N | TX P / N |
   |---|---|---|

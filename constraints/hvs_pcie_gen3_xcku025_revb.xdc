@@ -117,12 +117,14 @@
 #set_false_path -to [get_ports {cage_led[*]}]
 
 ## ---------------------------------------------------------------------------
-## QSFP28 cage, GTH quad 226                                       [probable]
+## QSFP28 cage, GTH quad 226                         [lane 1 verified]
 ## ---------------------------------------------------------------------------
-## The 156.25 MHz clock is on quad 226, so the four QSFP28 lanes very probably
-## are too. Which channel is which QSFP lane isn't known yet.
+## QSFP lane 1 = GTHE3_CHANNEL_X0Y8 (10GBASE-R link to a 10G NIC, RX polarity
+## normal; TX normal works). Lanes 2-4 are X0Y9..X0Y11, order unknown.
+## Refclk 156.25 MHz on MGTREFCLK0_226 (V6/V5). GT pins follow the GT LOC.
+#set_property LOC GTHE3_CHANNEL_X0Y8 [get_cells -hier -filter {REF_NAME == GTHE3_CHANNEL}]
 ##   channel        RX P/N    TX P/N
-##   MGTH*0_226     Y2/Y1     AA4/AA3
+##   MGTH*0_226     Y2/Y1     AA4/AA3   QSFP lane 1
 ##   MGTH*1_226     V2/V1     W4/W3
 ##   MGTH*2_226     T2/T1     U4/U3
 ##   MGTH*3_226     P2/P1     R4/R3

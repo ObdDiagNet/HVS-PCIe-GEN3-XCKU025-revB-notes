@@ -29,7 +29,8 @@ design running in a Linux PC.
 | DDR4: full pinout, DDR4 IP calibrates at DDR4-1600 | ✅ ([docs/ddr4.md](docs/ddr4.md)) |
 | DIP switch SW1 (AH11 / AD11) | ✅ measured ([docs/pinout.md](docs/pinout.md#dip-switch-sw1)) |
 | QSFP28 cage: I2C SCL AE10 / SDA AD10, ModPrsL AF9 | ✅ measured ([docs/pinout.md](docs/pinout.md#control-pins-measured)) |
-| QSFP28 cage: lanes and other control pins | ❓ not yet tested |
+| QSFP28 lane 1 = GT X0Y8 (`MGTH*0_226`): 10GBASE-R link to a 10G NIC | ✅ ([docs/pinout.md](docs/pinout.md#lanes-lane-1-measured)) |
+| QSFP28 cage: lanes 2–4, IntL, ModSelL, ResetL, LPMode | ❓ not yet tested |
 | Headers J4 (2 × 4) and J5 (2 × 10, 2.00 mm pitch): 16 I/O on bank 66, 1.8 V | ✅ measured ([docs/pinout.md](docs/pinout.md#headers-j4-and-j5)) |
 | Header J2 (3-pin, 1.25 mm pitch: 1 = 3.3 V, 2 = AE13, 3 = GND) | ✅ measured ([docs/pinout.md](docs/pinout.md#header-j2)) |
 | Jumper J3 (AG10, fitted = 0) | ✅ measured ([docs/pinout.md](docs/pinout.md#jumper-j3)) |
@@ -80,7 +81,7 @@ voltages haven't been measured on the board.
 | 66 | HP | unknown | nothing found |
 | 224 | GTH | — | second 100 MHz oscillator (MGTREFCLK1_224) |
 | 225 | GTH | — | PCIe lanes 0–3, PCIe slot clock (MGTREFCLK0_225) |
-| 226 | GTH | — | 156.25 MHz clock (MGTREFCLK0_226), probably the QSFP28 cage |
+| 226 | GTH | — | 156.25 MHz clock (MGTREFCLK0_226), QSFP28 cage (lane 1 = X0Y8) |
 
 | Use | Pin | Status |
 |---|---|---|
