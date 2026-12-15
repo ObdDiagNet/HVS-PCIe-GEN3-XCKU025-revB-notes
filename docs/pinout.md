@@ -181,7 +181,35 @@ DDR4 IP calibrates at DDR4-1600. Pin tables and IP settings: [ddr4.md](ddr4.md).
 
 ## QSFP28 cage
 
-Not tested yet. What is known:
+### Control pins (measured)
+
+Bank 64, LVCMOS33, pull-ups on the board:
+
+| Signal | FPGA pin | Pin function | Notes |
+|---|---|---|---|
+| SCL | AE10 | `IO_L16N_T2U_N7_QBC_AD3N_64` | I2C clock, open-drain |
+| SDA | AD10 | `IO_L16P_T2U_N6_QBC_AD3P_64` | I2C data, open-drain |
+| ModPrsL | AF9 | `IO_L14P_T2L_N2_GC_64` | Module present: 1 = cage empty, 0 = module plugged in. Input only |
+
+ModPrsL was found with the pull-up scan: the only pin that changed when the
+adapter was plugged in (1 → 0).
+
+I2C was found by trying every SCL/SDA pair among the pulled bank 64 pins with an
+I2C master in the FPGA (pins only pulled low or released). With a QSA
+(QSFP-to-SFP) adapter and an SFP+ module in the cage, only AE10/AD10 completed
+a read of address 0x50: byte 0 = `0x03` (SFP). The adapter answered with no
+ModSelL pin held low.
+
+AH12 gave false "address ACK only" results when used as SDA: it rises slowly
+after being released (weak pull-up or high capacitance). It may be one of the
+module inputs (ModSelL, ResetL, LPMode), which are weakly pulled up inside a
+module.
+
+### Still unknown
+
+IntL, ModSelL, ResetL, LPMode and the lane mapping. A QSA adapter
+ignores ModSelL, ResetL and LPMode, so those need a real QSFP+ module or
+direct-attach cable to find.
 
 - The 156.25 MHz reference clock is on `MGTREFCLK0_226` (V6/V5), so the four
   QSFP28 lanes are very probably on quad 226. PCIe uses quad 225.
@@ -194,12 +222,12 @@ Not tested yet. What is known:
   | `MGTH*3_226` | P2 / P1 | R4 / R3 |
 
 - Bank 64 has 9 more pins with a pull resistor on the board, very probably the
-  QSFP28 control signals (ModSelL, ResetL, LPMode, ModPrsL, IntL, I2C SCL/SDA):
+  remaining QSFP28 control signals (ModSelL, ResetL, LPMode, IntL):
 
   | Reads | Pins |
   |---|---|
   | Low (pull-down) | AK12 (AD11 and AH11 are [SW1](#dip-switch-sw1)) |
-  | High (pull-up) | AD10, AE10, AE8, AF8, AF9, AH12, AH13 (AG10 is [J3](#jumper-j3), AE13 is [J2-2](#header-j2)) |
+  | High (pull-up) | AE8, AF8, AH12, AH13 (AD10/AE10/AF9 are [QSFP control](#control-pins-measured), AG10 is [J3](#jumper-j3), AE13 is [J2-2](#header-j2)) |
 
 - AG12 (bank 64) toggles by itself: a live input signal of unknown origin.
 

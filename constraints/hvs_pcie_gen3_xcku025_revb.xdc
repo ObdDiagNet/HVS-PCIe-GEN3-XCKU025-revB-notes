@@ -126,10 +126,16 @@
 ##   MGTH*1_226     V2/V1     W4/W3
 ##   MGTH*2_226     T2/T1     U4/U3
 ##   MGTH*3_226     P2/P1     R4/R3
-## Bank 64 pins with a pull resistor on the board, probably QSFP28 control
-## (ModSelL, ResetL, LPMode, ModPrsL, IntL, I2C), functions unknown:
+## QSFP I2C, bank 64, open-drain, pull-ups on the board         [measured]
+## Read of 0x50 confirmed through a QSA adapter (byte 0 = 0x03).
+#set_property -dict {PACKAGE_PIN AE10 IOSTANDARD LVCMOS33} [get_ports qsfp_scl]
+#set_property -dict {PACKAGE_PIN AD10 IOSTANDARD LVCMOS33} [get_ports qsfp_sda]
+## ModPrsL: 1 = cage empty, 0 = module plugged in (pull-up scan)  [measured]
+#set_property -dict {PACKAGE_PIN AF9  IOSTANDARD LVCMOS33} [get_ports qsfp_modprsl]
+## Remaining bank 64 pins with a pull resistor on the board, probably the other
+## QSFP28 control signals (ModSelL, ResetL, LPMode, IntL), unknown:
 ##   pulled low:  AK12   (AD11 / AH11 are DIP switch SW1, see above)
-##   pulled high: AD10 AE10 AE13 AE8 AF8 AF9 AH12 AH13   (AG10 is jumper J3)
+##   pulled high: AE8 AF8 AH12 AH13   (AE13 is J2-2, AG10 is jumper J3)
 ## AG12 toggles by itself (a live signal).
 
 ## ---------------------------------------------------------------------------
