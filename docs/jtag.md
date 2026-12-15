@@ -27,8 +27,6 @@ Molex 1.25 mm 51021-0600
 
 <img src="images/programmer.png" alt="Xilinx-compatible USB JTAG programmer clone" width="300" height="250">
 
-**Note:** You can use a simple programmer based on ft232h and level shifter, see https://github.com/applesorce/HVS-PCIe-DP01-notes/blob/main/docs/jtag.md
-<br>
 
 ## Software
 
@@ -57,13 +55,6 @@ openFPGALoader -c ft232 -m design.bit
 Program flash, Macronix MX25L12835F 128-Mbit (16 MB) flash chip
 ```sh
 openFPGALoader -c ft232 --fpga-part xcku025-ffva1156 -f --verify design.bit
-```
-
-**Back up the flash before writing it.** It holds the factory design, and
-there is no other copy:
-
-```sh
-openFPGALoader -c ft232 --fpga-part xcku025-ffva1156 --dump-flash --file-size 16777216 backup.bin
 ```
 
 ## Adding XCKU025 support to openFPGALoader
@@ -148,7 +139,7 @@ f. Copy it to openFPGALoader's data folder (`/usr/local/share/openFPGALoader/`
    after a default `make install`). The bridge only has to be built once;
    copy the file to any other PC that runs openFPGALoader.
 
-Then `--dump-flash` and `-f` work with `--fpga-part xcku025-ffva1156` (part
+Then `-f` work with `--fpga-part xcku025-ffva1156` (part
 name with a hyphen, as in the bridge file name).
 
 **Tested:** the flash was written with this bridge (DDR4 test design,
