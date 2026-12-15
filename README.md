@@ -61,9 +61,6 @@ design running in a Linux PC.
 - **The LEDs are in HR bank 64** and light when the pin is high. The bank's
   VCCO hasn't been measured; `LVCMOS33` works.
 - **LED1, LED2 and LED13 are not connected to an FPGA user pin.**
-- **Boundary-scan SAMPLE disturbs the factory design.** After a SAMPLE the
-  factory design's PCIe BARs read `0xFFFFFFFF` until the next cold boot
-  ([docs/jtag.md](docs/jtag.md)).
 - **Banks 44, 45 and 46 are HP banks (max 1.8 V)** carrying the DDR4. Don't
   connect 3.3 V signals to them.
 
