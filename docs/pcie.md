@@ -27,6 +27,16 @@ on this part, so the lane pins don't need constraints.
 |---|---|
 | Factory design (flash) | `10ee:1215`, Gen3 x4 |
 | Own build: Xilinx `pcie3_ultrascale` example, programmed over JTAG | `10ee:9034`, `LnkSta: Speed 8GT/s, Width x4` |
+| Own build: XDMA (Gen3 x4, 256-bit at 125 MHz) with a 10GBASE-R design, loaded from flash (SPI x4, 50 MHz) | `10ee:9034`, Gen3 x4, enumerates on a cold boot |
+
+A design in flash must load fast enough for the BIOS, which scans PCIe
+shortly after power-up (PCIe allows about 100 ms). A 6 MB compressed
+bitstream loaded x1 at the default configuration rate takes seconds, and
+the card was missing after a cold boot. Loaded x4 at 50 MHz it takes about
+0.25 s and the card enumerates. See
+[jtag.md](jtag.md#bitstream-settings-for-booting-from-flash).
+A warm reboot doesn't reload the FPGA, so a new flash image runs only after
+a full power cycle.
 
 IP settings used for the own build (Vivado 2026.1):
 

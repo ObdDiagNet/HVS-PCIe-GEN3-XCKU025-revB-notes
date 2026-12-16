@@ -15,6 +15,11 @@
 ## Bitstream
 ## ---------------------------------------------------------------------------
 #set_property BITSTREAM.GENERAL.COMPRESS true [current_design]
+## Boot from the MX25L12835F flash x4 at 50 MHz. Needed for PCIe designs:
+## an x1 image at the default rate loads too slowly for the BIOS. [verified]
+#set_property BITSTREAM.CONFIG.SPI_BUSWIDTH 4    [current_design]
+#set_property BITSTREAM.CONFIG.CONFIGRATE 50     [current_design]
+#set_property BITSTREAM.CONFIG.SPI_FALL_EDGE YES [current_design]
 
 ## ---------------------------------------------------------------------------
 ## Clocks

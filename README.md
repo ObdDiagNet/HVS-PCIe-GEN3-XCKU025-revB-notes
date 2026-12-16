@@ -34,7 +34,8 @@ design running in a Linux PC.
 | Headers J4 (2 × 4) and J5 (2 × 10, 2.00 mm pitch): 16 I/O on bank 66, 1.8 V | ✅ measured ([docs/pinout.md](docs/pinout.md#headers-j4-and-j5)) |
 | Header J2 (3-pin, 1.25 mm pitch: 1 = 3.3 V, 2 = AE13, 3 = GND) | ✅ measured ([docs/pinout.md](docs/pinout.md#header-j2)) |
 | Jumper J3 (AG10, fitted = 0) | ✅ measured ([docs/pinout.md](docs/pinout.md#jumper-j3)) |
-| SPI configuration flash, MX25L12835F (16 MB) | ✅ written and verified with openFPGALoader ([docs/jtag.md](docs/jtag.md)) |
+| SPI configuration flash, MX25L12835F (16 MB) | ✅ written and verified with Vivado and openFPGALoader ([docs/jtag.md](docs/jtag.md)) |
+| Boot from flash, SPI x4 at 50 MHz: a PCIe design enumerates on a cold boot | ✅ ([docs/jtag.md](docs/jtag.md#bitstream-settings-for-booting-from-flash)) |
 
 ## Directory layout
 
@@ -60,6 +61,10 @@ design running in a Linux PC.
 - **The second 100 MHz oscillator (AD6/AD5) only runs with the card in a
   PC.** On the bench it reads as noise. The PCIe slot clock (AB6/AB5) is
   likewise only present in a PC.
+- **A PCIe design in flash needs a fast configuration.** Set `SPI_BUSWIDTH 4`
+  and `CONFIGRATE 50` in the XDC: an x1 image at the default rate takes
+  seconds to load, and the BIOS doesn't see the card after a cold boot
+  ([docs/jtag.md](docs/jtag.md#bitstream-settings-for-booting-from-flash)).
 - **The LEDs are in HR bank 64** and light when the pin is high. The bank's
   VCCO hasn't been measured; `LVCMOS33` works.
 - **LED1, LED2 and LED13 are not connected to an FPGA user pin.**
