@@ -28,9 +28,9 @@ design running in a Linux PC.
 | DDR4 (4 × K4A4G165WE): banks and clock pins | ✅ |
 | DDR4: full pinout, DDR4 IP calibrates at DDR4-1600 | ✅ ([docs/ddr4.md](docs/ddr4.md)) |
 | DIP switch SW1 (AH11 / AD11) | ✅ measured ([docs/pinout.md](docs/pinout.md#dip-switch-sw1)) |
-| QSFP28 cage: I2C SCL AE10 / SDA AD10, ModPrsL AF9, IntL AF8 | ✅ measured ([docs/pinout.md](docs/pinout.md#control-pins-measured)) |
+| QSFP28 cage: I2C SCL AE10 / SDA AD10, ModPrsL AF9, IntL AF8, ResetL AE8 | ✅ measured ([docs/pinout.md](docs/pinout.md#control-pins-measured)) |
 | QSFP28 lane 1 = GT X0Y8 (`MGTH*0_226`): 10GBASE-R link to a 10G NIC | ✅ ([docs/pinout.md](docs/pinout.md#lanes-lane-1-measured)) |
-| QSFP28 cage: ModSelL (probably AK12), LPMode (AE8 or AH13), ResetL (not found), lanes 2–4 | ❓ partly tested |
+| QSFP28 cage: LPMode (AH13 or AK12), ModSelL (not on the FPGA, probably tied low), lanes 2–4 | ❓ partly tested |
 | Headers J4 (2 × 4) and J5 (2 × 10, 2.00 mm pitch): 16 I/O on bank 66, 1.8 V | ✅ measured ([docs/pinout.md](docs/pinout.md#headers-j4-and-j5)) |
 | Header J2 (3-pin, 1.25 mm pitch: 1 = 3.3 V, 2 = AE13, 3 = GND) | ✅ measured ([docs/pinout.md](docs/pinout.md#header-j2)) |
 | Jumper J3 (AG10, fitted = 0) | ✅ measured ([docs/pinout.md](docs/pinout.md#jumper-j3)) |

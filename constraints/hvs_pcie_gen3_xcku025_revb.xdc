@@ -141,10 +141,11 @@
 #set_property -dict {PACKAGE_PIN AF9  IOSTANDARD LVCMOS33} [get_ports qsfp_modprsl]
 ## IntL: low = module interrupt (went low at insertion with an SR4)  [very likely]
 #set_property -dict {PACKAGE_PIN AF8  IOSTANDARD LVCMOS33} [get_ports qsfp_intl]
-## ModSelL: pulled low on the board = module always selected        [probable]
-#set_property -dict {PACKAGE_PIN AK12 IOSTANDARD LVCMOS33} [get_ports qsfp_modsell]
-## LPMode: AE8 or AH13 (by elimination). ResetL: not found on AE8/AH12/AH13/AK12.
-## Other pulled-up bank 64 pins, unknown: AE8 AH12 AH13   (AE13 is J2-2, AG10 is J3)
+## ResetL: pull low >= 10 us to reset the module (pull-up on board) [measured]
+#set_property -dict {PACKAGE_PIN AE8  IOSTANDARD LVCMOS33} [get_ports qsfp_resetl]
+## LPMode: AH13 or AK12 (AK12 has a board pull-down)                [unknown]
+## ModSelL: not an FPGA pin (module always selected; AK12 driven high changed nothing)
+## Other pulled-up bank 64 pins, unknown: AH12 AH13   (AE13 is J2-2, AG10 is J3)
 ## AG12 toggles by itself (a live signal).
 
 ## ---------------------------------------------------------------------------

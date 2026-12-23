@@ -191,9 +191,9 @@ Bank 64, LVCMOS33, pull-ups on the board:
 | SDA | AD10 | `IO_L16P_T2U_N6_QBC_AD3P_64` | I2C data, open-drain |
 | ModPrsL | AF9 | `IO_L14P_T2L_N2_GC_64` | Module present: 1 = cage empty, 0 = module plugged in. Input only |
 | IntL | AF8 | `IO_L15N_T2L_N5_AD11N_64` | Interrupt from the module, active low. Input only. Very likely, see below |
-| ModSelL | AK12 | `IO_L5P_T0U_N8_AD14P_64` | Probably: pulled low on the board, so the module is always selected. Not confirmed |
-| LPMode | AE8 or AH13 | `IO_L15P_T2L_N4_AD11P_64` / `IO_L8P_T1L_N2_AD5P_64` | By elimination only |
-| ResetL | not found | | Not on AE8, AH12, AH13 or AK12 (see below) |
+| ResetL | AE8 | `IO_L15P_T2L_N4_AD11P_64` | Module reset, active low. Pull low ≥ 10 µs to reset; release to run |
+| LPMode | AH13 or AK12 | `IO_L8P_T1L_N2_AD5P_64` / `IO_L5P_T0U_N8_AD14P_64` | Not confirmed. AK12's board pull-down would mean high-power mode by default |
+| ModSelL | not on the FPGA | | Probably tied low on the board: the module always answers I2C. Not AK12 (see below) |
 
 ModPrsL was found with the pull-up scan: the only pin that changed when the
 adapter was plugged in (1 → 0).
@@ -201,16 +201,31 @@ adapter was plugged in (1 → 0).
 IntL: with a QSFP+ 40GBASE-SR4 module, AF8 went 1 → 0 together with AF9 at
 insertion. A module drives only two signals toward the host (ModPrsL and
 IntL), and it holds IntL low after power-up until its interrupt flags are
-read, so AF8 is IntL. Not yet confirmed by clearing the flags over I2C.
+read, so AF8 is IntL. Clearing the flags over I2C could not confirm it:
+with no fiber attached, the SR4 (Cisco/Lumentum JQPR04SRAB2NFSCS) sets its
+RX/TX LOS flags (byte 3 = `0xFF`) and RX power alarms (bytes 9–10 = `0x55`)
+again right after every read, so IntL stays asserted. Byte 2 bit 1 reads 1
+the whole time, which this module uses for "interrupt pending". A test with
+light on the fiber (or with the flags masked) would settle it.
 
-ModSelL, ResetL, LPMode: the SR4 module answered I2C with nothing held low,
-and with each of AE8, AH12, AH13 and AK12 held low by the FPGA (AH12, AE8 and
-AH13 each held low for a whole scan). A module only answers while ModSelL is
-low, so ModSelL is already low with nothing driving it: AK12, the only
-candidate with a board pull-down. No candidate silenced the module, so
-ResetL is either not wired to the FPGA or this module keeps answering I2C
-while in reset. LPMode cannot be read back from the module; AE8 and AH13
-are what is left.
+ResetL = AE8: each candidate was pulled low for 200 ms and released while
+the module's registers were read over I2C. Only AE8 made the module
+re-initialize: it stopped answering for about 0.5 s after release, reported
+Data_Not_Ready (byte 2 bit 0), and set its initialization-complete flag
+(byte 6 bit 0). AH12 and AH13 showed none of this (module answered again
+within 40 ms, no flags). The module answered I2C during the first moments of
+the reset pulse, which is why the earlier "does the module go silent" test
+missed it.
+
+ModSelL: a module only answers I2C while ModSelL is low. It answers with
+every candidate released, and still answered 5/5 reads with AK12 driven
+high (the pin read back 1), so AK12 is not ModSelL. AE8, AH12 and AH13 have
+board pull-ups, so none of them can be it either. ModSelL is most likely
+tied to GND on the board, as usual for a single-cage card.
+
+LPMode cannot be read back from a power class 1 module like the SR4. It is
+AH13 or AK12; AK12 (board pull-down = high-power mode unless the FPGA drives
+it) fits the usual design best.
 
 I2C was found by trying every SCL/SDA pair among the pulled bank 64 pins with an
 I2C master in the FPGA (pins only pulled low or released). With a QSA
@@ -221,7 +236,7 @@ same pins.
 
 AH12 gave false "address ACK only" results when used as SDA: it rises slowly
 after being released (weak pull-up or high capacitance). Its function is
-unknown; it is not ResetL.
+unknown; it is not ResetL or ModSelL.
 
 ### Lanes (lane 1 measured)
 
@@ -247,11 +262,9 @@ breakout cable or a QSFP loopback plug to map.
 
 ### Still unknown
 
-- Confirm IntL (AF8 returns to 1 after the flags are read) and ModSelL (the
-  module stops answering with AK12 driven high).
-- ResetL: check whether a candidate pulse makes the module set its
-  initialization-complete flag (byte 6, bit 0) and pull IntL low again.
-- LPMode: AE8 or AH13.
+- Confirm IntL (AF8 returns to 1 once no flag is pending; needs light on
+  the fiber or masked flags).
+- LPMode: AH13 or AK12. AH12 is still unexplained.
 - The order of lanes 2–4 (needs a QSFP+ to 4 × SFP+ breakout cable).
 
 - Quad 226 channels (PCIe uses quad 225):
@@ -267,8 +280,8 @@ breakout cable or a QSFP loopback plug to map.
 
   | Reads | Pins |
   |---|---|
-  | Low (pull-down) | AK12, probably ModSelL (AD11 and AH11 are [SW1](#dip-switch-sw1)) |
-  | High (pull-up) | AE8, AH12, AH13 (AD10/AE10/AF8/AF9 are [QSFP control](#control-pins-measured), AG10 is [J3](#jumper-j3), AE13 is [J2-2](#header-j2)) |
+  | Low (pull-down) | AK12, LPMode candidate (AD11 and AH11 are [SW1](#dip-switch-sw1)) |
+  | High (pull-up) | AH12, AH13 (AD10/AE10/AF8/AF9/AE8 are [QSFP control](#control-pins-measured), AG10 is [J3](#jumper-j3), AE13 is [J2-2](#header-j2)) |
 
 - AG12 (bank 64) toggles by itself: a live input signal of unknown origin.
 
