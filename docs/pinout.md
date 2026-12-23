@@ -227,6 +227,15 @@ LPMode cannot be read back from a power class 1 module like the SR4. It is
 AH13 or AK12; AK12 (board pull-down = high-power mode unless the FPGA drives
 it) fits the usual design best.
 
+LPMode test with the SR4: pulling AH13 low and driving AK12 high changed
+nothing. TX bias (4.4–5.2 mA), TX power (about 0.65 mW per lane),
+temperature and Vcc stayed exactly the same, with the lasers on in every
+state. A power class 1 module (≤ 1.5 W) is allowed to ignore LPMode, so this
+does not decide between the two. It needs a power class 3 or higher module
+(for example a 40G LR4 or any 100G QSFP28), whose lasers must stay off while
+LPMode is high, or a QSFP breakout board in the cage (LPMode = connector
+pin 31).
+
 The tester used for these measurements is in
 [examples/qsfp_ctl](../examples/qsfp_ctl/).
 

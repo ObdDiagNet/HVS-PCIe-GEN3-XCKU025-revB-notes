@@ -17,6 +17,8 @@ qc_info           ;# identifier, vendor, part number, serial, power class
 qc_intl_test      ;# read the latched flags: does IntL (AF8) release?
 qc_reset_test     ;# pulse AH12 / AE8 / AH13 low: which one resets the module?
 qc_modsel_test    ;# drive AK12 high: does the module stop answering?
+qc_lpmode_test    ;# toggle AH13 / AK12, watch TX bias (needs power class >= 2)
+qc_mon            ;# temperature, Vcc, TX bias and power per lane
 qc_dump 0 32      ;# hex dump of module registers
 ```
 

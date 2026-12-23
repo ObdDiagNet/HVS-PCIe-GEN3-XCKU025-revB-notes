@@ -279,3 +279,53 @@ proc qc_modsel_test {{n 5}} {
         puts "RESULT: unclear, run again"
     }
 }
+
+# ---- LPMode -----------------------------------------------------------------
+# 16-bit big-endian register pair, -1 if either read fails
+proc qc__rd16 {off} {
+    set h [qc_rd $off]; set l [qc_rd [expr {$off + 1}]]
+    expr {($h < 0 || $l < 0) ? -1 : ($h << 8) | $l}
+}
+
+# One line of module monitors: temperature, Vcc, TX bias and TX power per lane
+proc qc_mon {{label ""}} {
+    set t [qc__rd16 22]; if {$t >= 0x8000} { incr t -0x10000 }
+    set v [qc__rd16 26]
+    set s [format "%-22s T=%5.1fC Vcc=%.3fV  bias mA:" $label [expr {$t / 256.0}] [expr {$v / 10000.0}]]
+    for {set l 0} {$l < 4} {incr l} { append s [format " %5.2f" [expr {[qc__rd16 [expr {42 + 2*$l}]] * 0.002}]] }
+    append s "  txpwr mW:"
+    for {set l 0} {$l < 4} {incr l} { append s [format " %5.3f" [expr {[qc__rd16 [expr {50 + 2*$l}]] * 0.0001}]] }
+    puts $s
+    return [qc__rd16 42]
+}
+
+# LPMode: the module turns its lasers off (TX bias ~0) in low-power mode.
+# AH13 has a board pull-up (module in low power now if it is LPMode): pull it low.
+# AK12 has a board pull-down (full power now if it is LPMode): drive it high.
+proc qc_lpmode_test {{settle_ms 3000}} {
+    qc__out cand_low 0
+    qc__out ak12_high 0
+    after $settle_ms
+    set b0 [qc_mon "baseline"]
+    qc__out cand_low [qc__mask AH13]
+    after $settle_ms
+    set b1 [qc_mon "AH13 pulled low"]
+    qc__out cand_low 0
+    after $settle_ms
+    qc_mon "AH13 released"
+    qc__out ak12_high 1
+    after $settle_ms
+    set b2 [qc_mon "AK12 driven high"]
+    qc__out ak12_high 0
+    after $settle_ms
+    qc_mon "AK12 released"
+    if {$b0 < 0 || $b1 < 0 || $b2 < 0} { puts "RESULT: monitor reads failed, run again"; return }
+    set th [expr {max(50, $b0 / 4)}]
+    if {$b1 - $b0 > $th} {
+        puts "RESULT: TX bias rose with AH13 low -> LPMode = AH13"
+    } elseif {$b0 - $b2 > $th} {
+        puts "RESULT: TX bias fell with AK12 high -> LPMode = AK12"
+    } else {
+        puts "RESULT: no change - this module ignores LPMode (power class 1); needs a higher-power module"
+    }
+}
