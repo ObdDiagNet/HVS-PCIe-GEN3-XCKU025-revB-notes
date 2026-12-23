@@ -139,10 +139,12 @@
 #set_property -dict {PACKAGE_PIN AD10 IOSTANDARD LVCMOS33} [get_ports qsfp_sda]
 ## ModPrsL: 1 = cage empty, 0 = module plugged in (pull-up scan)  [measured]
 #set_property -dict {PACKAGE_PIN AF9  IOSTANDARD LVCMOS33} [get_ports qsfp_modprsl]
-## Remaining bank 64 pins with a pull resistor on the board, probably the other
-## QSFP28 control signals (ModSelL, ResetL, LPMode, IntL), unknown:
-##   pulled low:  AK12   (AD11 / AH11 are DIP switch SW1, see above)
-##   pulled high: AE8 AF8 AH12 AH13   (AE13 is J2-2, AG10 is jumper J3)
+## IntL: low = module interrupt (went low at insertion with an SR4)  [very likely]
+#set_property -dict {PACKAGE_PIN AF8  IOSTANDARD LVCMOS33} [get_ports qsfp_intl]
+## ModSelL: pulled low on the board = module always selected        [probable]
+#set_property -dict {PACKAGE_PIN AK12 IOSTANDARD LVCMOS33} [get_ports qsfp_modsell]
+## LPMode: AE8 or AH13 (by elimination). ResetL: not found on AE8/AH12/AH13/AK12.
+## Other pulled-up bank 64 pins, unknown: AE8 AH12 AH13   (AE13 is J2-2, AG10 is J3)
 ## AG12 toggles by itself (a live signal).
 
 ## ---------------------------------------------------------------------------

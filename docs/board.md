@@ -11,7 +11,7 @@ on the bracket and a fan-cooled heatsink.
 | FPGA | Xilinx Kintex UltraScale **XCKU025-FFVA1156** | Recognized via JTAG (IDCODE `0x13824093`). Speed grade not read from the marking; the builds in this repository use Vivado part `xcku025-ffva1156-1-c` |
 | DDR4 | Samsung **K4A4G165WE-BCRC** × 4 (4 Gbit, 256M × 16, DDR4-2400) = 64-bit, 2 GB | Chip marking |
 | Clocks | 100 MHz LVDS oscillator (AH18/AH17); 156.25 MHz transceiver clock (MGTREFCLK0_226); second 100 MHz oscillator (MGTREFCLK1_224) | All three measured |
-| Optical | One QSFP28 cage on the bracket | Mapped: I2C SCL AE10 / SDA AD10, ModPrsL AF9 ([pinout.md](pinout.md#control-pins-measured)). Lane 1 = GT X0Y8, 10GBASE-R link verified ([pinout.md](pinout.md#lanes-lane-1-measured)); lanes 2–4 not mapped. The KU025 GTH can't run 25G lanes, so 4 × 10G (40GbE or 4 × 10GbE breakout) is the realistic use |
+| Optical | One QSFP28 cage on the bracket | Mapped: I2C SCL AE10 / SDA AD10, ModPrsL AF9, IntL AF8; ModSelL probably AK12 ([pinout.md](pinout.md#control-pins-measured)). Lane 1 = GT X0Y8, 10GBASE-R link verified ([pinout.md](pinout.md#lanes-lane-1-measured)); lanes 2–4 not mapped. The KU025 GTH can't run 25G lanes, so 4 × 10G (40GbE or 4 × 10GbE breakout) is the realistic use |
 | Host interface | PCIe edge connector, x4 | Verified, Gen3 x4 |
 | Config flash | Macronix **MX25L12835F** (128 Mbit / 16 MB SPI), JEDEC ID `0xc22018` | Chip marking and JEDEC ID. Written with Vivado and with openFPGALoader; the FPGA boots from it x4 at 50 MHz ([jtag.md](jtag.md)) |
 | Headers | J4 (2 × 4), J5 (2 × 10, 2.00 mm pitch): 1.8 V I/O on bank 66 ([pinout.md](pinout.md#headers-j4-and-j5)); J2 (3-pin) and J7 (5-pin), 1.25 mm pitch | J4 / J5 / J2 mapped (J5-14, 15, 17, 18 open); J7 not mapped yet |
