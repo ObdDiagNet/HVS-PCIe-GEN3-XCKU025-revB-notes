@@ -1,5 +1,7 @@
 # Bring-up example
 
+(Also here: [qsfp_ctl/](qsfp_ctl/), the QSFP control-pin tester.)
+
 One bitstream that checks the clocks and LEDs of the HVS PCIe Gen3 REV.B.
 
 ```sh

@@ -227,6 +227,9 @@ LPMode cannot be read back from a power class 1 module like the SR4. It is
 AH13 or AK12; AK12 (board pull-down = high-power mode unless the FPGA drives
 it) fits the usual design best.
 
+The tester used for these measurements is in
+[examples/qsfp_ctl](../examples/qsfp_ctl/).
+
 I2C was found by trying every SCL/SDA pair among the pulled bank 64 pins with an
 I2C master in the FPGA (pins only pulled low or released). With a QSA
 (QSFP-to-SFP) adapter and an SFP+ module in the cage, only AE10/AD10 completed
